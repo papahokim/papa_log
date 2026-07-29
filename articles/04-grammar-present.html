@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>04 · 오늘의 문법 — 현재형 vs 현재진행형 — PAPALOG</title>
+<meta name="theme-color" content="#0a0908">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📖</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #f4efe6; --ink-dim: #b5a999; --ink-mute: #7a7064;
+  --paper: #0a0908; --paper-2: #12100e; --paper-3: #1a1714;
+  --rule: rgba(244,239,230,0.08); --rule-strong: rgba(244,239,230,0.16);
+  --gold: #d4a84b; --gold-bright: #f0c75e; --crimson: #e85d4c; --teal: #3db8a8;
+  --serif: 'Cormorant Garamond','Times New Roman',serif;
+  --sans: 'DM Sans','Noto Sans KR',system-ui,sans-serif;
+  --mono: 'JetBrains Mono',ui-monospace,monospace;
+  --max: 800px; --ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: var(--sans); background: var(--paper); color: var(--ink); line-height: 1.75; }
+.container { max-width: var(--max); margin: 0 auto; padding: 0 1.5rem; }
+.article-header { padding: 2rem 0 1.5rem; border-bottom: 1px solid var(--rule); }
+.back-link { font-family: var(--mono); font-size: 0.7rem; color: var(--ink-mute); text-decoration: none; letter-spacing: 0.1em; }
+.back-link:hover { color: var(--gold); }
+.article-num { font-family: var(--mono); font-size: 0.65rem; color: var(--gold); letter-spacing: 0.2em; margin: 1rem 0 0.5rem; }
+.article-title { font-family: var(--serif); font-size: clamp(2rem, 5vw, 3rem); font-weight: 700; line-height: 1.2; }
+.article-title em { font-style: italic; color: var(--gold); }
+.article-meta { display: flex; gap: 1.5rem; margin-top: 0.75rem; font-family: var(--mono); font-size: 0.7rem; color: var(--ink-mute); flex-wrap: wrap; }
+.article-body { padding: 2rem 0 3rem; }
+.article-body h2 { font-family: var(--serif); font-size: 1.5rem; color: var(--gold); margin: 2rem 0 0.75rem; }
+.article-body h2:first-child { margin-top: 0; }
+.article-body p { font-size: 0.92rem; color: var(--ink-dim); margin-bottom: 0.75rem; line-height: 1.8; }
+.grammar-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; margin: 1.5rem 0; }
+.grammar-box { padding: 1.5rem; border-radius: 12px; border: 1px solid var(--rule-strong); }
+.grammar-box.present { background: rgba(232,93,76,0.06); border-color: rgba(232,93,76,0.2); }
+.grammar-box.continuous { background: rgba(61,184,168,0.06); border-color: rgba(61,184,168,0.2); }
+.grammar-label { font-family: var(--serif); font-size: 1.3rem; font-weight: 600; margin-bottom: 0.3rem; }
+.grammar-box.present .grammar-label { color: var(--crimson); }
+.grammar-box.continuous .grammar-label { color: var(--teal); }
+.grammar-desc { font-size: 0.82rem; color: var(--ink-dim); margin-bottom: 1rem; }
+.sentence-item { padding: 0.5rem 0; border-bottom: 1px solid var(--rule); cursor: pointer; }
+.sentence-item .en { font-size: 0.9rem; }
+.sentence-item .ko { display: none; font-size: 0.75rem; color: var(--ink-dim); margin-top: 0.15rem; }
+.sentence-item.show .ko { display: block; }
+.insight-box { margin: 1.5rem 0; padding: 1.25rem; background: rgba(212,168,75,0.06); border: 1px solid rgba(212,168,75,0.15); border-radius: 12px; }
+.insight-box h3 { font-family: var(--serif); font-size: 1.1rem; color: var(--gold); margin-bottom: 0.5rem; }
+@media (max-width: 600px) { .grammar-grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="container">
+
+<header class="article-header">
+  <a href="../index.html" class="back-link">← PAPALOG Webzine</a>
+  <div class="article-num">VOL.01 · ARTICLE 04</div>
+  <h1 class="article-title">오늘의 문법 — <em>현재형</em> vs 현재진행형</h1>
+  <div class="article-meta"><span>📖 문법</span><span>📝 연습</span><span>📅 2026-07-29</span></div>
+</header>
+
+<div class="article-body">
+
+<h2>단 두 가지만 기억하면 성공</h2>
+
+<div class="grammar-grid" id="grammar-grid"></div>
+
+<div class="insight-box">
+  <h3>💡 핵심 차이</h3>
+  <p><strong>현재형 = 평소의 일</strong> (every day, on weekends)<br>
+  <strong>현재진행형 = 지금 하는 일</strong> (now, at the moment)</p>
+  <p style="margin-top:0.5rem">👉 오늘은 문법을 다 외우려고 하지 마세요. 딱 두 가지만 기억하세요:<br>
+  현재형 = 평소의 일 · 현재진행형 = 지금 하는 일</p>
+</div>
+
+</div>
+
+</div>
+<script>
+const presentSentences = [
+  ['I work on weekdays.','저는 평일에 일합니다.'],
+  ['I run Hoya Dang on weekends.','저는 주말에 호야당을 운영합니다.'],
+  ['I like croquettes.','저는 고로케를 좋아합니다.'],
+  ['I study English every day.','저는 매일 영어를 공부합니다.'],
+];
+const continuousSentences = [
+  ['I am studying English.','저는 지금 영어를 공부하고 있습니다.'],
+  ['I am drinking coffee.','저는 지금 커피를 마시고 있습니다.'],
+  ['I am talking with ChatGPT.','저는 지금 ChatGPT와 대화하고 있습니다.'],
+  ['I am studying English now.','저는 지금 영어를 공부하고 있습니다.'],
+];
+function makeItems(arr) {
+  return arr.map(([en,ko]) => `<div class="sentence-item" onclick="this.classList.toggle('show')"><div class="en">${en}</div><div class="ko">${ko}</div></div>`).join('');
+}
+document.getElementById('grammar-grid').innerHTML = `
+<div class="grammar-box present">
+  <div class="grammar-label">현재형 · Present Simple</div>
+  <div class="grammar-desc">평소에 하는 일 · 습관 · 사실</div>
+  ${makeItems(presentSentences)}
+</div>
+<div class="grammar-box continuous">
+  <div class="grammar-label">현재진행형 · Present Continuous</div>
+  <div class="grammar-desc">지금 이 순간 하고 있는 일</div>
+  ${makeItems(continuousSentences)}
+</div>`;
+</script>
+</body>
+</html>
