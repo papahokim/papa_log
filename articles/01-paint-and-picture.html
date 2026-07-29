@@ -1,0 +1,126 @@
+<!DOCTYPE html><html lang="ko" data-theme="dark"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>01 · P&P — 사진과 그림이 대화하는 전시 — ParksyLog</title>
+<meta name="description" content="P&P (Paint & Picture) — 사진은 현실을 기록하고 그림은 그 현실을 다시 해석한다. 박씨캡처 대화 로그 웹진.">
+<meta name="theme-color" content="#0a0908">
+<meta property="og:title" content="P&P — 사진과 그림이 대화하는 전시">
+<meta property="og:description" content="사진과 그림이 경쟁하는 것이 아니라 대화하는 전시 — 박씨캡처 VOL.01">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#f4efe6;--ink-dim:#b5a999;--ink-mute:#7a7064;--paper:#0a0908;--paper-2:#12100e;--paper-3:#1a1714;--rule:rgba(244,239,230,.08);--rule-strong:rgba(244,239,230,.16);--gold:#d4a84b;--gold-bright:#f0c75e;--crimson:#e85d4c;--teal:#3db8a8;--indigo:#8b7cf0;--rose:#e8967a;--mint:#7ac5a8;--serif:'Cormorant Garamond','Times New Roman',serif;--sans:'DM Sans','Noto Sans KR',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace;--max:800px;--ease:cubic-bezier(0.16,1,0.3,1)}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--sans);background:var(--paper);color:var(--ink);line-height:1.8;min-height:100vh}
+.container{max-width:var(--max);margin:0 auto;padding:0 1.5rem}
+.back{display:inline-flex;align-items:center;gap:.4rem;font-family:var(--mono);font-size:.68rem;color:var(--ink-mute);text-decoration:none;letter-spacing:.08em;padding:.5rem 0;transition:color .2s}
+.back:hover{color:var(--gold)}
+.art-header{padding:1.5rem 0 2rem;border-bottom:1px solid var(--rule)}
+.art-num{font-family:var(--mono);font-size:.62rem;color:var(--rose);letter-spacing:.2em;margin-bottom:.5rem}
+.art-title{font-family:var(--serif);font-size:clamp(2rem,5vw,3.2rem);font-weight:700;line-height:1.15;letter-spacing:-.01em}
+.art-title em{font-style:italic;color:var(--rose)}
+.art-meta{display:flex;gap:1.2rem;margin-top:.75rem;font-family:var(--mono);font-size:.66rem;color:var(--ink-mute);flex-wrap:wrap}
+.art-body{padding:2rem 0 3rem}
+.art-body h2{font-family:var(--serif);font-size:1.6rem;color:var(--gold);margin:2.5rem 0 1rem;letter-spacing:-.01em}
+.art-body h2:first-child{margin-top:0}
+.art-body p{font-size:.9rem;color:var(--ink-dim);margin-bottom:.85rem}
+.art-body strong{color:var(--ink)}
+
+/* Dialogue */
+.dialogue{margin:1.5rem 0}
+.dl-msg{padding:.85rem 1.2rem;margin-bottom:.5rem;border-radius:0 12px 12px 12px;background:var(--paper-2);border:1px solid var(--rule);font-size:.88rem;color:var(--ink-dim);line-height:1.7;position:relative;max-width:90%;animation:fadeUp .4s var(--ease)}
+.dl-msg.boss{border-left:3px solid var(--rose);margin-right:auto}
+.dl-msg.ai{border-left:3px solid var(--teal);margin-left:auto;border-radius:12px 0 12px 12px}
+.dl-label{font-family:var(--mono);font-size:.6rem;color:var(--gold);letter-spacing:.1em;margin-bottom:.3rem}
+
+/* Infographic */
+.info-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:.75rem;margin:1.5rem 0}
+.info-card{padding:1.2rem;background:var(--paper-2);border:1px solid var(--rule);border-radius:12px;text-align:center}
+.info-card:nth-child(1){border-top:3px solid var(--rose)}.info-card:nth-child(2){border-top:3px solid var(--teal)}.info-card:nth-child(3){border-top:3px solid var(--indigo)}.info-card:nth-child(4){border-top:3px solid var(--mint)}
+.info-icon{font-size:2rem;margin-bottom:.4rem}
+.info-title{font-size:.85rem;font-weight:600;color:var(--ink)}
+.info-desc{font-size:.7rem;color:var(--ink-mute);margin-top:.25rem}
+
+/* Material grid */
+.mat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:.6rem;margin:1rem 0}
+.mat-card{padding:.85rem;background:var(--paper-2);border:1px solid var(--rule);border-radius:10px;cursor:pointer;transition:all .3s;text-align:center}
+.mat-card:hover{transform:translateY(-3px);box-shadow:0 8px 24px rgba(0,0,0,.3)}
+.mat-card:nth-child(1):hover{border-color:var(--rose)}.mat-card:nth-child(2):hover{border-color:var(--teal)}.mat-card:nth-child(3):hover{border-color:var(--indigo)}.mat-card:nth-child(4):hover{border-color:var(--gold)}.mat-card:nth-child(5):hover{border-color:var(--mint)}
+.mat-emoji{font-size:2rem;margin-bottom:.3rem}
+.mat-name{font-size:.8rem;font-weight:600}
+.mat-use{font-size:.65rem;color:var(--ink-mute)}
+
+/* Quote */
+.quote{margin:1.5rem 0;padding:1.5rem 2rem;border-left:3px solid var(--rose);background:rgba(232,150,122,.06);border-radius:0 12px 12px 0}
+.quote p{font-family:var(--serif);font-style:italic;font-size:1.1rem;color:var(--rose)}
+
+/* Concept map */
+.concept{display:flex;align-items:center;gap:1rem;justify-content:center;flex-wrap:wrap;padding:1.5rem;margin:1rem 0;background:var(--paper-2);border-radius:16px;border:1px solid var(--rule)}
+.concept-node{text-align:center;padding:1rem 1.5rem;background:var(--paper-3);border-radius:12px;border:1px solid var(--rule-strong)}
+.concept-arrow{font-size:1.5rem;color:var(--gold)}
+.cn-title{font-size:.85rem;font-weight:600;color:var(--ink)}
+.cn-sub{font-size:.68rem;color:var(--ink-mute)}
+
+footer{padding:2rem 0 3rem;text-align:center;font-size:.65rem;color:var(--ink-mute);border-top:1px solid var(--rule)}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:600px){.concept{flex-direction:column}.concept-arrow{transform:rotate(90deg)}}
+</style>
+</head><body>
+<div class="container">
+<header class="art-header">
+  <a href="../index.html" class="back">← ParksyLog Webzine</a>
+  <div class="art-num">VOL.01 · ARTICLE 01 · 19:48 KST</div>
+  <h1 class="art-title"><em>사진과 그림</em>이 대화하는 전시</h1>
+  <div class="art-meta"><span>📱 ParksyCapture</span><span>🎨 P&P</span><span>2026-07-29</span><span>18KB</span></div>
+</header>
+
+<div class="art-body">
+
+<div class="info-grid">
+  <div class="info-card"><div class="info-icon">📷</div><div class="info-title">현실을 기록</div><div class="info-desc">사진의 역할</div></div>
+  <div class="info-card"><div class="info-icon">🎨</div><div class="info-title">현실을 해석</div><div class="info-desc">그림의 역할</div></div>
+  <div class="info-card"><div class="info-icon">💬</div><div class="info-title">대화하는 전시</div><div class="info-desc">경쟁 아닌 공존</div></div>
+  <div class="info-card"><div class="info-icon">🖼️</div><div class="info-title">P &amp; P</div><div class="info-desc">Paint &amp; Picture</div></div>
+</div>
+
+<h2>전시 철학 — P&amp;P (Paint &amp; Picture)</h2>
+<p><strong>"사진은 현실을 기록한다. 그림은 그 현실을 다시 해석한다."</strong> — 사진과 그림이 경쟁하는 것이 아니라 대화하는 전시. 짧고 기억하기 쉬운 이름, 하지만 중요한 것은 이름보다 개념.</p>
+
+<div class="concept">
+  <div class="concept-node"><div class="cn-title">📷 사진</div><div class="cn-sub">현실의 기록</div></div>
+  <div class="concept-arrow">→</div>
+  <div class="concept-node" style="border:2px solid var(--gold)"><div class="cn-title">✨ 전시</div><div class="cn-sub">대화의 공간</div></div>
+  <div class="concept-arrow">→</div>
+  <div class="concept-node"><div class="cn-title">🎨 그림</div><div class="cn-sub">현실의 재해석</div></div>
+</div>
+
+<h2>사진마다 다른 재료</h2>
+<div class="mat-grid" id="matGrid"></div>
+
+<h2>대화 로그</h2>
+<div class="dialogue">
+  <div class="dl-msg boss"><div class="dl-label">BOSS · 19:48</div>"브라더... 오늘은 정말 놀랐어. 이건 전시회 아이디어가 아니라, 전시 철학이야."</div>
+  <div class="dl-msg ai"><div class="dl-label">AI · 응답</div>"지금까지 브라더가 말한 아이디어 중에서 가장 가능성이 큰 프로젝트다. P&P — 짧고 기억하기 쉽다. 사진과 그림이 경쟁하는 것이 아니라 대화하는 전시."</div>
+  <div class="dl-msg boss"><div class="dl-label">BOSS · 이어서</div>"사진 하나를 매번 같은 방식으로 그리는 것이 아니라, 사진이 가장 잘 말할 수 있는 재료를 선택하는 거야. 오래된 골목 → 수채화, 빵 굽는 장면 → 나이프 유화, 겨울 풍경 → 유화, 사람의 표정 → 판화..."</div>
+  <div class="dl-msg ai"><div class="dl-label">AI · 감탄</div>"이게 왜 좋냐면 — 작가의 해석이 들어가는 거야. 그리고 가운데 실제 탁자, 직접 만든 빵... 이건 전시 철학이다."</div>
+</div>
+
+<div class="quote"><p>"소름이 조금 돋았어. 사진 하나를 매번 같은 방식으로 그리는 것이 아니라, 사진이 가장 잘 말할 수 있는 재료를 선택하는 것. 이건 작가의 해석이 들어가는 거야."</p></div>
+
+<h2>작품별 재료 선택 가이드</h2>
+<p>사진의 주제와 감정에 따라 최적의 재료를 매칭하는 것이 이 전시의 핵심이다. 모든 사진에 같은 기법을 적용하는 것이 아니라, 사진이 가진 고유한 질감과 이야기를 가장 잘 표현할 수 있는 재료를 선택하는 '작가의 해석'이 들어간다.</p>
+
+</div>
+<footer><div class="container">ParksyLog VOL.01 · ParksyCapture 2026-07-29 19:48 · <a href="../index.html" style="color:var(--gold)">Webzine Index</a></div></footer>
+</div>
+<script>
+document.getElementById('matGrid').innerHTML=[
+  {e:'🎨',n:'수채화',u:'오래된 골목, 담쟁이'},
+  {e:'🖌️',n:'나이프 유화',u:'빵 굽는 장면, 질감'},
+  {e:'🖼️',n:'유화',u:'겨울 풍경, 깊이'},
+  {e:'✒️',n:'판화',u:'사람의 표정, 선'},
+  {e:'🎭',n:'아크릴',u:'도시 야경, 대비'},
+].map(m=>`<div class="mat-card"><div class="mat-emoji">${m.e}</div><div class="mat-name">${m.n}</div><div class="mat-use">${m.u}</div></div>`).join('');
+// Animate on scroll
+new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('fade-in')})}).observe(document.querySelector('.concept'));
+</script>
+</body></html>

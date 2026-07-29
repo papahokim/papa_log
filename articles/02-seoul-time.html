@@ -1,0 +1,111 @@
+<!DOCTYPE html><html lang="ko" data-theme="dark"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>02 · 서울, 시간이 남긴 것들 — ParksyLog</title>
+<meta name="description" content="서울레트로 — 서래마을 스냅, 시간이 남긴 것들. 박씨캡처 대화 로그 웹진 VOL.01.">
+<meta name="theme-color" content="#0a0908">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#f4efe6;--ink-dim:#b5a999;--ink-mute:#7a7064;--paper:#0a0908;--paper-2:#12100e;--paper-3:#1a1714;--rule:rgba(244,239,230,.08);--rule-strong:rgba(244,239,230,.16);--gold:#d4a84b;--teal:#3db8a8;--serif:'Cormorant Garamond','Times New Roman',serif;--sans:'DM Sans','Noto Sans KR',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace;--max:800px;--ease:cubic-bezier(0.16,1,0.3,1)}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--sans);background:var(--paper);color:var(--ink);line-height:1.8}
+.container{max-width:var(--max);margin:0 auto;padding:0 1.5rem}
+.back{display:inline-flex;align-items:center;gap:.4rem;font-family:var(--mono);font-size:.68rem;color:var(--ink-mute);text-decoration:none;letter-spacing:.08em;padding:.5rem 0;transition:color .2s}
+.back:hover{color:var(--gold)}
+.art-header{padding:1.5rem 0 2rem;border-bottom:1px solid var(--rule)}
+.art-num{font-family:var(--mono);font-size:.62rem;color:var(--teal);letter-spacing:.2em;margin-bottom:.5rem}
+.art-title{font-family:var(--serif);font-size:clamp(2rem,5vw,3.2rem);font-weight:700;line-height:1.15;letter-spacing:-.01em}
+.art-title em{font-style:italic;color:var(--teal)}
+.art-meta{display:flex;gap:1.2rem;margin-top:.75rem;font-family:var(--mono);font-size:.66rem;color:var(--ink-mute);flex-wrap:wrap}
+.art-body{padding:2rem 0 3rem}
+.art-body h2{font-family:var(--serif);font-size:1.6rem;color:var(--gold);margin:2.5rem 0 1rem}
+.art-body h2:first-child{margin-top:0}
+.art-body p{font-size:.9rem;color:var(--ink-dim);margin-bottom:.85rem}
+.art-body strong{color:var(--ink)}
+
+/* Series cards */
+.series-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:.75rem;margin:1.5rem 0}
+.series-card{padding:1.25rem;background:var(--paper-2);border:1px solid var(--rule);border-radius:12px;cursor:pointer;transition:all .35s;position:relative;overflow:hidden}
+.series-card:hover{transform:translateY(-3px);box-shadow:0 12px 32px rgba(0,0,0,.4)}
+.series-card:nth-child(1){border-left:3px solid var(--teal)}.series-card:nth-child(2){border-left:3px solid #5b9bd5}.series-card:nth-child(3){border-left:3px solid #e0915a}
+.series-num{font-family:var(--serif);font-size:2.5rem;font-weight:700;color:rgba(255,255,255,.08);position:absolute;top:.5rem;right:.75rem}
+.series-title{font-size:1rem;font-weight:600;color:var(--ink);position:relative}
+.series-desc{font-size:.75rem;color:var(--ink-mute);margin-top:.5rem;line-height:1.6;position:relative}
+
+/* Visual timeline */
+.timeline{display:flex;align-items:center;gap:0;padding:1.5rem 0;overflow-x:auto}
+.tl-step{flex:1;min-width:100px;text-align:center;padding:.75rem;position:relative}
+.tl-step::after{content:'';position:absolute;top:50%;right:0;width:100%;height:1px;background:var(--rule-strong);z-index:0}
+.tl-step:last-child::after{display:none}
+.tl-dot{width:40px;height:40px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:1.2rem;position:relative;z-index:1;border:2px solid var(--teal);background:var(--paper)}
+.tl-label{font-size:.62rem;color:var(--ink-mute);margin-top:.5rem}
+
+/* Dialogue */
+.dialogue{margin:1.5rem 0}
+.dl-msg{padding:.85rem 1.2rem;margin-bottom:.5rem;border-radius:0 12px 12px 12px;background:var(--paper-2);border:1px solid var(--rule);font-size:.88rem;color:var(--ink-dim);line-height:1.7;max-width:90%;border-left:3px solid var(--teal)}
+
+/* Quote */
+.quote{margin:1.5rem 0;padding:1.5rem 2rem;border-left:3px solid var(--teal);background:rgba(61,184,168,.06);border-radius:0 12px 12px 0}
+.quote p{font-family:var(--serif);font-style:italic;font-size:1.1rem;color:var(--teal)}
+
+footer{padding:2rem 0 3rem;text-align:center;font-size:.65rem;color:var(--ink-mute);border-top:1px solid var(--rule);margin-top:2rem}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:600px){.timeline{flex-wrap:wrap}.tl-step{min-width:60px}}
+</style>
+</head><body>
+<div class="container">
+<header class="art-header">
+  <a href="../index.html" class="back">← ParksyLog Webzine</a>
+  <div class="art-num">VOL.01 · ARTICLE 02 · 19:47 KST</div>
+  <h1 class="art-title">서울, <em>시간이 남긴</em> 것들</h1>
+  <div class="art-meta"><span>📱 ParksyCapture</span><span>📷 사진</span><span>🎨 수채화</span><span>🏘️ 서래마을</span><span>2026-07-29</span></div>
+</header>
+
+<div class="art-body">
+
+<h2>왜 '시간이 남긴 것들'인가</h2>
+<p><strong>"레트로'라는 단어보다 더 오래 살아남을 수 있는 제목"</strong> — '레트로'는 유행을 타지만, '시간이 남긴 것들'은 10년 뒤에도, 20년 뒤에도 읽히는 제목이다. 사진 속 주인공은 건물도, 골목도, 사람도 아니다. <strong>시간이 주인공이다.</strong></p>
+
+<div class="quote"><p>"담쟁이가 벽을 덮은 이유도 시간이고, 벽돌이 닳은 이유도 시간이고, 낡은 문도 시간이고, 볼록거울도 시간이 지나면서 그 자리에 있었고, 골목도 시간이 만든 풍경이다."</p></div>
+
+<h2>서울 기록 시리즈</h2>
+<div class="series-grid">
+  <div class="series-card" onclick="this.style.transform='scale(1.03)';setTimeout(()=>this.style.transform='',200)">
+    <div class="series-num">01</div>
+    <div class="series-title">서래마을, 시간이 남긴 것들</div>
+    <div class="series-desc">담쟁이·벽돌·낡은 문·볼록거울 — 골목이 간직한 시간의 흔적들</div>
+  </div>
+  <div class="series-card" onclick="this.style.transform='scale(1.03)';setTimeout(()=>this.style.transform='',200)">
+    <div class="series-num">02</div>
+    <div class="series-title">익숙한 골목에서 하늘을 만나다</div>
+    <div class="series-desc">하늘 사진 중심 — 골목 위로 열린 또 다른 풍경</div>
+  </div>
+  <div class="series-card" onclick="this.style.transform='scale(1.03)';setTimeout(()=>this.style.transform='',200)">
+    <div class="series-num">03</div>
+    <div class="series-title">오래된 벽은 말을 한다</div>
+    <div class="series-desc">벽돌의 질감·담쟁이의 생명력·닫힌 문의 이야기</div>
+  </div>
+</div>
+
+<h2>제주도 사진 + 수채화</h2>
+<p>브라더가 제주도에서 촬영한 사진들을 수채화로 그려보는 아이디어. 도시 풍경 사진을 모아서 사진과 수채화를 한 공간에 전시하는 것 — 사진의 사실성과 수채화의 부드러운 해석이 만나는 지점.</p>
+
+<div class="timeline">
+  <div class="tl-step"><div class="tl-dot">📷</div><div class="tl-label">사진 촬영<br>제주도·서울</div></div>
+  <div class="tl-step"><div class="tl-dot">✏️</div><div class="tl-label">선별<br>도시 풍경만</div></div>
+  <div class="tl-step"><div class="tl-dot">🎨</div><div class="tl-label">수채화<br>재해석</div></div>
+  <div class="tl-step"><div class="tl-dot">🖼️</div><div class="tl-label">전시<br>한 공간에</div></div>
+  <div class="tl-step"><div class="tl-dot">📝</div><div class="tl-label">네이버<br>발행</div></div>
+</div>
+
+<h2>대화 로그</h2>
+<div class="dialogue">
+  <div class="dl-msg"><strong>BOSS:</strong> "내가 제주도에서 촬영한 사진들 중 몇 개 올려볼게. 브라더의 평 부탁해. 그리고 이건 내가 그린 수채화인데... 도시 같은 사진은 이렇게 수채화로 그려보는 것도 좋을 거 같아. 내가 촬영한 사진 중 도시들만 따로 모아서 사진과 수채화를 그려 한 공간에 전시하는 거지."</div>
+  <div class="dl-msg"><strong>AI:</strong> "'서울, 시간이 남긴 것들' — '레트로'는 유행을 타지만 이 제목은 10년, 20년 뒤에도 읽힌다. 사진 속 주인공은 건물도 골목도 사람도 아니다. <strong>시간이 주인공이다.</strong>"</div>
+</div>
+
+</div>
+<footer><div class="container">ParksyLog VOL.01 · ParksyCapture 2026-07-29 19:47 · <a href="../index.html" style="color:var(--gold)">Webzine Index</a></div></footer>
+</div>
+<script>document.querySelectorAll('.series-card').forEach((c,i)=>{c.style.opacity='0';c.style.transform='translateY(16px)';c.style.transition=`all .5s cubic-bezier(0.16,1,0.3,1) ${i*.1}s`;setTimeout(()=>{c.style.opacity='1';c.style.transform='translateY(0)'},100)})</script>
+</body></html>
