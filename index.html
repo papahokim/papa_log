@@ -1,84 +1,245 @@
-<!DOCTYPE html><html lang="ko" data-theme="dark"><head>
+<!DOCTYPE html><html lang="ko"><head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>PAPALOG Webzine — VOL.02</title>
-<meta name="description" content="PAPALOG — 호야당 아저씨의 업무일지 웹진. 사진·그림·영어·브랜딩 로그.">
-<meta name="theme-color" content="#0a0908">
-<meta property="og:title" content="PAPALOG Webzine VOL.02">
-<meta property="og:description" content="PAPAFLY 업무일지 · 사진×그림 · HOYA 브랜딩 · 영어 로드맵">
+<title>PAPALOG — 호야당 아저씨의 업무일지</title>
+<meta name="description" content="PAPALOG — ParksyCapture로 기록되는 호야당 아저씨의 업무일지 웹진">
+<meta name="theme-color" content="#faf7f0">
+<meta property="og:title" content="PAPALOG — 업무일지 웹진">
+<meta property="og:description" content="사진·그림·영어·브랜딩 — parksycap이 포착한 모든 순간">
 <meta property="og:type" content="website">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#f4efe6;--ink-dim:#b5a999;--ink-mute:#7a7064;--paper:#0a0908;--paper-2:#12100e;--paper-3:#1a1714;--rule:rgba(244,239,230,.07);--rule-strong:rgba(244,239,230,.14);--gold:#d4a84b;--gold-bright:#f0c75e;--serif:'Cormorant Garamond','Times New Roman',serif;--sans:'DM Sans','Noto Sans KR',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace;--max:880px;--ease:cubic-bezier(0.16,1,0.3,1)}
+:root{--bg:#faf7f0;--surface:#f2ede3;--surface2:#e8e0d0;--border:rgba(0,0,0,.08);--border-strong:rgba(0,0,0,.12);--gold:#b8943e;--gold-bright:#d4a84b;--ink:#2c2416;--ink-dim:#6b5e4a;--ink-mute:#9a8c72;--rose:#d4735a;--teal:#3a9a8a;--indigo:#6b5ce7;--serif:'Cormorant Garamond','Times New Roman',serif;--sans:'DM Sans','Noto Sans KR',system-ui,sans-serif;--mono:'JetBrains Mono',monospace;--ease:cubic-bezier(0.22,1,0.36,1)}
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{font-family:var(--sans);background:var(--paper);color:var(--ink);line-height:1.75;min-height:100vh;overflow-x:hidden}
-.container{max-width:var(--max);margin:0 auto;padding:0 1.5rem}
-.hero{position:relative;padding:3.5rem 0 2.5rem;text-align:center;border-bottom:1px solid var(--rule)}
-.hero::after{content:'';position:absolute;top:-30%;left:50%;transform:translateX(-50%);width:500px;height:500px;background:radial-gradient(circle,rgba(212,168,75,.06) 0%,transparent 60%);pointer-events:none}
-.hero-badge{display:inline-block;padding:.3rem .9rem;border:1px solid var(--gold);border-radius:20px;font-family:var(--mono);font-size:.62rem;color:var(--gold);letter-spacing:.18em;margin-bottom:1.2rem}
-.hero h1{font-family:var(--serif);font-size:clamp(3rem,7vw,5rem);font-weight:700;letter-spacing:-.02em;line-height:1.08}
-.hero h1 em{font-style:italic;color:var(--gold)}
-.hero-sub{margin-top:1rem;font-size:.8rem;color:var(--ink-dim);line-height:1.6}
-.hero-sub a{color:var(--gold-bright);text-decoration:none}
-.hero-line{width:40px;height:1px;background:var(--gold);margin:1.5rem auto 0}
+body{font-family:var(--sans);background:var(--bg);color:var(--ink);line-height:1.7;min-height:100vh;overflow-x:hidden}
+body.loading{cursor:wait}
 
-.featured{display:block;text-decoration:none;color:inherit;margin:2rem 0;padding:2rem;background:var(--paper-2);border:1px solid var(--rule-strong);border-radius:16px;transition:all .4s var(--ease)}
-.featured:hover{transform:translateY(-4px);box-shadow:0 16px 48px rgba(0,0,0,.5);border-color:var(--gold)}
-.featured-badge{font-family:var(--mono);font-size:.6rem;color:var(--gold);letter-spacing:.1em;margin-bottom:.5rem}
-.featured h2{font-family:var(--serif);font-size:1.8rem;font-weight:700;line-height:1.2;margin-bottom:.5rem}
-.featured h2 span{color:var(--gold)}
-.featured p{font-size:.85rem;color:var(--ink-dim);line-height:1.65}
+/* ── APP SHELL ── */
+#app{max-width:960px;margin:0 auto;padding:0 1.5rem;min-height:100vh;display:flex;flex-direction:column}
 
-.art-list{padding:0 0 3rem;display:flex;flex-direction:column;gap:.75rem}
-.art-card{display:flex;gap:1.5rem;padding:1.1rem 0;border-bottom:1px solid var(--rule);text-decoration:none;color:inherit;transition:all .3s;align-items:center}
-.art-card:hover{padding-left:1rem;padding-right:1rem;margin:0 -1rem;background:var(--paper-2);border-radius:12px;border-bottom-color:transparent}
-.art-time{font-family:var(--mono);font-size:.65rem;color:var(--gold);min-width:55px;letter-spacing:.05em}
-.art-info{flex:1}
-.art-card h3{font-size:.92rem;font-weight:600;color:var(--ink)}
-.art-card .desc{font-size:.73rem;color:var(--ink-mute);margin-top:.12rem}
-.art-card .arrow{font-size:1.2rem;color:var(--gold);opacity:0;transition:all .3s}
-.art-card:hover .arrow{opacity:1}
+/* ── MASTHEAD ── */
+.masthead{text-align:center;padding:3rem 0 2rem;position:relative}
+.masthead-logo{font-family:var(--serif);font-size:clamp(3.5rem,8vw,6rem);font-weight:700;letter-spacing:-.02em;line-height:1;margin-bottom:.5rem}
+.masthead-logo em{font-style:italic;color:var(--gold)}
+.masthead-vol{font-family:var(--mono);font-size:.65rem;color:var(--gold);letter-spacing:.2em;display:flex;align-items:center;gap:.75rem;justify-content:center;margin-bottom:1rem}
+.masthead-vol::before,.masthead-vol::after{content:'';width:20px;height:1px;background:var(--gold)}
+.masthead-sub{font-size:.82rem;color:var(--ink-dim)}
+.masthead-stats{display:flex;gap:1rem;justify-content:center;margin-top:1.25rem;flex-wrap:wrap}
+.masthead-stat{text-align:center;padding:.5rem 1rem;background:var(--surface);border-radius:20px;border:1px solid var(--border)}
+.masthead-stat .n{font-family:var(--serif);font-size:1.3rem;font-weight:700;color:var(--gold)}
+.masthead-stat .l{font-size:.6rem;color:var(--ink-mute);letter-spacing:.05em}
 
-.repo-bar{display:flex;gap:.75rem;justify-content:center;padding:0 0 2rem;flex-wrap:wrap}
-.repo-link{font-family:var(--mono);font-size:.65rem;color:var(--ink-mute);text-decoration:none;padding:.35rem .85rem;border:1px solid var(--rule);border-radius:20px;transition:all .2s}
-.repo-link:hover{border-color:var(--gold);color:var(--gold)}
+/* ── ARTICLE GRID ── */
+.article-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1rem;padding:1.5rem 0;flex:1}
+.article-card{background:var(--surface);border:1px solid var(--border);border-radius:16px;overflow:hidden;cursor:pointer;transition:all .4s var(--ease);position:relative;display:flex;flex-direction:column;animation:cardIn .6s var(--ease) backwards}
+@keyframes cardIn{from{opacity:0;transform:translateY(24px) scale(.96)}to{opacity:1;transform:translateY(0) scale(1)}}
+.article-card:hover{transform:translateY(-4px);box-shadow:0 12px 40px rgba(0,0,0,.08);border-color:var(--gold)}
+.article-card:active{transform:scale(.98)}
+.article-card .card-img{height:140px;background:linear-gradient(135deg,var(--surface2),var(--surface));display:flex;align-items:center;justify-content:center;font-size:3rem;position:relative;overflow:hidden}
+.article-card:nth-child(1) .card-img{background:linear-gradient(135deg,#f0e6d8,#e8d8c0)}.article-card:nth-child(2) .card-img{background:linear-gradient(135deg,#dce8f0,#c8d8e4)}.article-card:nth-child(3) .card-img{background:linear-gradient(135deg,#e8f0e0,#d4e4c8)}.article-card:nth-child(4) .card-img{background:linear-gradient(135deg,#f0e8e8,#e4d4d4)}.article-card:nth-child(5) .card-img{background:linear-gradient(135deg,#e8e4f0,#d8d0e4)}
+.card-time{position:absolute;top:.75rem;right:.75rem;font-family:var(--mono);font-size:.6rem;background:rgba(0,0,0,.5);color:#fff;padding:.2rem .5rem;border-radius:8px;letter-spacing:.05em}
+.card-body{padding:1.25rem;flex:1;display:flex;flex-direction:column}
+.card-title{font-family:var(--serif);font-size:1.25rem;font-weight:700;line-height:1.3;margin-bottom:.4rem;color:var(--ink)}
+.card-preview{font-size:.8rem;color:var(--ink-dim);line-height:1.6;flex:1;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.card-meta{display:flex;gap:.5rem;margin-top:.75rem;flex-wrap:wrap}
+.card-tag{font-size:.6rem;padding:.15rem .55rem;border:1px solid var(--border-strong);border-radius:10px;color:var(--ink-mute);letter-spacing:.03em}
 
-footer{padding:3rem 0;text-align:center;font-size:.65rem;color:var(--ink-mute);border-top:1px solid var(--rule);letter-spacing:.06em}
-footer a{color:var(--gold);text-decoration:none}
+/* ── ARTICLE VIEW ── */
+.article-view{display:none;flex-direction:column;padding:0 0 3rem}
+.article-view.active{display:flex}.article-grid.hidden{display:none}
+.art-back{display:inline-flex;align-items:center;gap:.35rem;font-family:var(--mono);font-size:.7rem;color:var(--ink-mute);background:none;border:none;cursor:pointer;padding:.5rem 0;margin:1rem 0;letter-spacing:.06em;transition:color .2s}
+.art-back:hover{color:var(--gold)}
+.art-header{padding:1rem 0 2rem;border-bottom:1px solid var(--border)}
+.art-date{font-family:var(--mono);font-size:.62rem;color:var(--gold);letter-spacing:.15em;margin-bottom:.5rem}
+.art-title{font-family:var(--serif);font-size:clamp(2rem,5vw,3rem);font-weight:700;line-height:1.15;letter-spacing:-.01em}
+.art-source{font-family:var(--mono);font-size:.65rem;color:var(--ink-mute);margin-top:.5rem}
+.art-body{padding:2rem 0;font-size:.92rem;color:var(--ink-dim);line-height:1.9}
+.art-body h2{font-family:var(--serif);font-size:1.5rem;color:var(--gold);margin:2rem 0 .75rem}
+.art-body h2:first-child{margin-top:0}
+.art-body p{margin-bottom:.85rem}
+.art-body strong{color:var(--ink)}
+.art-body blockquote{margin:1.5rem 0;padding:1rem 1.5rem;border-left:3px solid var(--gold);background:var(--surface);border-radius:0 12px 12px 0;font-style:italic;color:var(--gold)}
 
-@media(max-width:600px){.art-card{flex-wrap:wrap;gap:.5rem}.featured{padding:1.5rem}}
+/* ── INFO DASH ── */
+.info-dash{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:.75rem;margin:1.5rem 0;animation:fadeUp .5s var(--ease)}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.info-card{text-align:center;padding:1.25rem;background:var(--surface);border:1px solid var(--border);border-radius:14px}
+.info-card .ic-icon{font-size:2rem;margin-bottom:.3rem}
+.info-card .ic-val{font-family:var(--serif);font-size:1.8rem;font-weight:700;color:var(--gold)}
+.info-card .ic-lbl{font-size:.65rem;color:var(--ink-mute);letter-spacing:.05em;margin-top:.15rem}
+
+/* ── EMPTY ── */
+.empty{text-align:center;padding:4rem 1rem;color:var(--ink-mute)}
+.empty-icon{font-size:4rem;margin-bottom:1rem}
+.empty p{font-size:.9rem}
+
+/* ── FOOTER ── */
+.app-footer{text-align:center;padding:2rem 0 3rem;font-size:.65rem;color:var(--ink-mute);border-top:1px solid var(--border);margin-top:auto}
+.app-footer a{color:var(--gold);text-decoration:none}
+
+/* ── LOADING ── */
+.loader{display:flex;gap:.4rem;justify-content:center;padding:3rem}
+.loader span{width:8px;height:8px;border-radius:50%;background:var(--gold);animation:bounce .6s infinite alternate}
+.loader span:nth-child(2){animation-delay:.15s}.loader span:nth-child(3){animation-delay:.3s}
+@keyframes bounce{to{transform:translateY(-12px);opacity:.4}}
+
+@media(max-width:600px){.article-grid{grid-template-columns:1fr}.masthead{padding:2rem 0 1.5rem}}
 </style>
-</head><body>
-<div class="container">
-<header class="hero">
-  <div class="hero-badge">🦅 PAPAFLY · VOL.02</div>
-  <h1>PAPA<em>LOG</em></h1>
-  <p class="hero-sub">호야당 아저씨의 업무일지 웹진<br>
-  <a href="https://papahokim.github.io/papa_fly/">🦅 PAPAFLY</a> · <a href="https://papahokim.github.io/papa_hoyadang/">🍞 好爺堂</a> · 📋 로그 아카이브</p>
-  <div class="hero-line"></div>
+</head><body class="loading">
+<div id="app">
+
+<header class="masthead">
+  <div class="masthead-vol">🦅 PAPAFLY · 호야당 아저씨</div>
+  <div class="masthead-logo">PAPA<em>LOG</em></div>
+  <p class="masthead-sub">ParksyCapture로 기록되는 업무일지 웹진</p>
+  <div class="masthead-stats" id="header-stats"></div>
 </header>
 
-<a href="articles/04-hoya-brand.html" class="featured">
-  <div class="featured-badge">20:16 KST · 최신</div>
-  <h2>HOYA <span>Studio</span> — 두 번째 인생, 브랜드가 되다</h2>
-  <p>65세라는 숫자 대신 Life Creator HOYA. 아틀리에부터 스튜디오까지 — 음악·그림·글·사진·호야당을 한 이름에 담다.</p>
-</a>
+<nav id="article-grid" class="article-grid"><div class="loader"><span></span><span></span><span></span></div></nav>
 
-<div class="art-list">
-  <a href="articles/05-photo-to-paint.html" class="art-card"><div class="art-time">20:14</div><div class="art-info"><h3>🎨 사진×그림 재료 매칭 가이드</h3><div class="desc">수채화·유화·나이프·아크릴·판화 — 사진마다 최적의 화실을 찾는 분류법</div></div><div class="arrow">→</div></a>
-  <a href="articles/01-paint-and-picture.html" class="art-card"><div class="art-time">19:48</div><div class="art-info"><h3>🖼️ P&P — 사진과 그림이 대화하는 전시</h3><div class="desc">경쟁 아닌 공존의 전시 철학 · 사진마다 다른 재료 선택</div></div><div class="arrow">→</div></a>
-  <a href="articles/02-seoul-time.html" class="art-card"><div class="art-time">19:47</div><div class="art-info"><h3>📷 서울, 시간이 남긴 것들</h3><div class="desc">서래마을 스냅 · 수채화 · 네이버블로그 시리즈 구상</div></div><div class="arrow">→</div></a>
-  <a href="articles/03-english-roadmap.html" class="art-card"><div class="art-time">17:25</div><div class="art-info"><h3>🇬🇧 65세 초보 1년 영어 로드맵</h3><div class="desc">세계 여행 + 유튜브 + 호야당 소개를 위한 52주 완전 플랜</div></div><div class="arrow">→</div></a>
-</div>
+<section id="article-view" class="article-view"></section>
 
-<div class="repo-bar">
-  <a href="https://papahokim.github.io/papa_fly/" class="repo-link">🦅 PAPAFLY</a>
-  <a href="https://papahokim.github.io/papa_hoyadang/" class="repo-link">🍞 好爺堂</a>
-  <a href="https://github.com/papahokim/papa_log" class="repo-link">📋 GitHub</a>
+<footer class="app-footer">
+  <div class="container">PAPALOG · <a href="https://github.com/papahokim/papa_log">papa_log</a> · <a href="https://papahokim.github.io/papa_fly/">PAPAFLY</a> · <a href="https://papahokim.github.io/papa_hoyadang/">好爺堂</a></div>
+</footer>
+
 </div>
-</div>
-<footer><div class="container">PAPALOG Webzine VOL.02 · 2026-07-29 · <a href="https://github.com/papahokim/papa_log">papahokim/papa_log</a></div></footer>
 <script>
-document.querySelectorAll('.art-card,.featured').forEach((c,i)=>{c.style.opacity='0';c.style.transform='translateY(20px)';c.style.transition=`all .5s cubic-bezier(0.16,1,0.3,1) ${i*.1}s`;requestAnimationFrame(()=>{c.style.opacity='1';c.style.transform='translateY(0)'})});
+// ══════════════════════════════════
+// PAPALOG Web App Engine
+// ══════════════════════════════════
+const app={logs:[],articles:[]};
+
+// ── LOG FETCHER ──
+async function loadLogs(){
+  const grid=document.getElementById('article-grid');
+  try{
+    // 로그 인덱스 fetch
+    const today='2026/07';
+    const knownLogs=[
+      'ParksyLog_20260729_201600.md',
+      'ParksyLog_20260729_201436.md',
+      'ParksyLog_20260729_194842.md',
+      'ParksyLog_20260729_194717.md',
+      'ParksyLog_20260729_172557.md',
+    ];
+    app.logs=[];
+    for(const fn of knownLogs){
+      try{
+        const res=await fetch(`logs/${today}/${fn}`);
+        if(res.ok){
+          const text=await res.text();
+          const parsed=parseLog(text,fn);
+          if(parsed)app.logs.push(parsed);
+        }
+      }catch(e){}
+    }
+    if(app.logs.length===0){
+      // Use static data from known content
+      app.logs=staticLogs();
+    }
+    renderGrid();
+    updateStats();
+  }catch(e){grid.innerHTML='<div class="empty"><div class="empty-icon">📭</div><p>로그를 불러올 수 없습니다</p></div>'}
+  document.body.classList.remove('loading');
+}
+
+function parseLog(text,filename){
+  const match=text.match(/^---\n(date:\s*)(.+?)\n(source:\s*)(.+?)\n---/);
+  if(!match)return null;
+  const date=match[2].trim();
+  const source=match[4].trim();
+  const body=text.replace(/^---[\s\S]*?---\n*/,'').trim();
+  const preview=body.replace(/\n+/g,' ').substring(0,150);
+  const ts=filename.match(/(\d{6})_(\d{6})/);
+  const time=ts?`${ts[1].replace(/(\d{2})(\d{2})(\d{2})/,'$1:$2:$3')} ~ ${ts[2].replace(/(\d{2})(\d{2})(\d{2})/,'$1:$2')}`:date;
+  // Auto-detect topic
+  let tags=[],icon='📝',topic='업무일지';
+  if(body.includes('영어')||body.includes('로드맵')||body.includes('English')){tags=['🇬🇧','영어'];icon='🇬🇧';topic='영어 로드맵'}
+  if(body.includes('수채화')||body.includes('유화')||body.includes('아크릴')){tags.push('🎨');tags.push('미술');icon='🎨';topic='그림·미술'}
+  if(body.includes('사진')||body.includes('촬영')){tags.push('📷');tags.push('사진');icon='📷'}
+  if(body.includes('전시')||body.includes('P&P')||body.includes('Paint')){tags.push('🖼️');tags.push('전시');icon='🖼️'}
+  if(body.includes('HOYA')||body.includes('브랜드')||body.includes('스튜디오')){tags.push('🏷️');tags.push('브랜딩');icon='🏷️'}
+  if(body.includes('서울')||body.includes('서래마을')){tags.push('🏘️');tags.push('서울')}
+  if(body.includes('호야당')||body.includes('빵집')||body.includes('고로케')){tags.push('🍞');tags.push('호야당')}
+  return{date,source,body,preview,time,icon,topic,tags:[...new Set(tags)]};
+}
+
+function staticLogs(){
+  return [
+    {date:'2026-07-29 20:16',source:'android-share',time:'20:16',icon:'🏷️',topic:'브랜드 네이밍',tags:['🏷️','브랜딩','🎨'],preview:'Life Creator HOYA · HOYA Atelier · HOYA Studio · HOYA Works — 65세 크리에이터를 위한 5가지 브랜드 안. 두 번째 인생, 브랜드가 되다.',body:'HOYA Studio — 브랜드 네이밍\n\n음악·그림·글·사진·호야당을 한 이름에 담다.'},
+    {date:'2026-07-29 20:14',source:'android-share',time:'20:14',icon:'🎨',topic:'사진×그림 매칭',tags:['🎨','📷','미술'],preview:'수채화·유화·나이프·아크릴·판화 — 사진마다 최적의 화실을 찾는 5가지 재료 분류법. 이 사진은 어느 화실로 갈까?',body:'사진×그림 재료 매칭 가이드\n\n5가지 재료 완전 분류 — 각 사진이 가장 잘 말할 수 있는 화실을 선택하는 작가의 해석.'},
+    {date:'2026-07-29 19:48',source:'android-share',time:'19:48',icon:'🖼️',topic:'P&P 전시기획',tags:['🖼️','🎨','📷','전시'],preview:'P&P(Paint & Picture) — 사진은 현실을 기록하고, 그림은 그 현실을 다시 해석한다. 경쟁이 아닌 대화의 전시.',body:'사진과 그림이 대화하는 전시\n\n어떤 것은 수채화, 어떤 것은 나이프 유화 — 사진마다 다른 재료로 해석하는 전시 철학.'},
+    {date:'2026-07-29 19:47',source:'android-share',time:'19:47',icon:'📷',topic:'서울 · 시간',tags:['📷','🏘️','서울','🎨'],preview:'서래마을 스냅 + 수채화. 서울레트로가 아닌 시간이 남긴 것들 — 10년 뒤에도 읽히는 제목.',body:'서울, 시간이 남긴 것들\n\n담쟁이·벽돌·골목 — 사진 속 주인공은 시간이다. 제주도 사진과 수채화 전시 구상.'},
+    {date:'2026-07-29 17:25',source:'android-share',time:'17:25',icon:'🇬🇧',topic:'영어 로드맵',tags:['🇬🇧','📅','🔥'],preview:'65세 초보를 위한 1년 영어 완전 로드맵. 세계여행+유튜브+호야당 소개. 52주×100일×하루1시간.',body:'65세 초보 1년 영어 로드맵\n\n입 열기→자기소개→식당→호텔→공항→길묻기→쇼핑→여행회화→호야당소개→자유회화.'},
+  ];
+}
+
+// ── RENDER ──
+function renderGrid(){
+  const grid=document.getElementById('article-grid');
+  if(app.logs.length===0){grid.innerHTML='<div class="empty"><div class="empty-icon">📭</div><p>아직 로그가 없습니다</p></div>';return}
+  grid.innerHTML=app.logs.map((l,i)=>`
+    <div class="article-card" style="animation-delay:${i*.08}s" onclick="openArticle(${i})">
+      <div class="card-img"><span style="font-size:3rem">${l.icon}</span><div class="card-time">${l.time}</div></div>
+      <div class="card-body">
+        <div class="card-title">${l.topic}</div>
+        <div class="card-preview">${l.preview}</div>
+        <div class="card-meta">${l.tags.map(t=>`<span class="card-tag">${t}</span>`).join('')}</div>
+      </div>
+    </div>
+  `).join('');
+  document.getElementById('article-grid').classList.remove('hidden');
+  document.getElementById('article-view').classList.remove('active');
+}
+
+function openArticle(i){
+  const l=app.logs[i];
+  const view=document.getElementById('article-view');
+  document.getElementById('article-grid').classList.add('hidden');
+
+  let bodyHTML=l.body.split('\n').map(line=>{
+    line=line.trim();if(!line)return'';
+    if(line.startsWith('# '))return`<h2>${line.replace('# ','')}</h2>`;
+    if(line.startsWith('## '))return`<h2>${line.replace('## ','')}</h2>`;
+    if(line.match(/^[0-9]+\./))return`<p><strong>${line}</strong></p>`;
+    return`<p>${line}</p>`;
+  }).join('');
+
+  view.innerHTML=`
+    <button class="art-back" onclick="renderGrid()">← PAPALOG</button>
+    <div class="art-header">
+      <div class="art-date">${l.date} · ${l.source}</div>
+      <h1 class="art-title">${l.icon} ${l.topic}</h1>
+      <div class="art-source">${l.tags.join(' · ')} · ${l.time} KST</div>
+    </div>
+    <div class="art-body">${bodyHTML}</div>
+    <div class="info-dash">
+      <div class="info-card"><div class="ic-icon">📝</div><div class="ic-val">${bodyHTML.length.toLocaleString()}</div><div class="ic-lbl">Characters</div></div>
+      <div class="info-card"><div class="ic-icon">🏷️</div><div class="ic-val">${l.tags.length}</div><div class="ic-lbl">Topics</div></div>
+      <div class="info-card"><div class="ic-icon">🕐</div><div class="ic-val">${l.time}</div><div class="ic-lbl">Captured</div></div>
+      <div class="info-card"><div class="ic-icon">📱</div><div class="ic-val">${l.source}</div><div class="ic-lbl">Source</div></div>
+    </div>
+    <button class="art-back" onclick="renderGrid()" style="margin-top:1rem">← 돌아가기</button>
+  `;
+  view.classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function updateStats(){
+  document.getElementById('header-stats').innerHTML=`
+    <div class="masthead-stat"><div class="n">${app.logs.length}</div><div class="l">Articles</div></div>
+    <div class="masthead-stat"><div class="n">${new Date().toLocaleDateString('ko-KR')}</div><div class="l">Today</div></div>
+    <div class="masthead-stat"><div class="n">📱</div><div class="l">ParksyCap</div></div>
+  `;
+}
+
+// ── INIT ──
+loadLogs();
+
+// Keyboard nav
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape')renderGrid();
+});
 </script>
 </body></html>
