@@ -1,0 +1,41 @@
+name: Playwright Live Check
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Setup Node & Playwright
+        run: |
+          npm init -y
+          npm install playwright @playwright/test
+          npx playwright install chromium --with-deps
+      - name: Screenshot live page
+        run: |
+          node -e "
+          const { chromium } = require('playwright');
+          (async () => {
+            const browser = await chromium.launch();
+            const page = await browser.newPage({ viewport: { width: 412, height: 915 } });
+            const url = 'https://papahokim.github.io/papa_log/';
+            const res = await page.goto(url, { waitUntil: 'networkidle', timeout: 30000 });
+            console.log('=== ' + url + ' ===');
+            console.log('  HTTP: ' + res.status());
+            console.log('  Title: ' + await page.title());
+            await page.screenshot({ path: 'mobile.png', fullPage: true });
+            await page.setViewportSize({ width: 1280, height: 800 });
+            await page.screenshot({ path: 'desktop.png', fullPage: true });
+            await browser.close();
+            console.log('=== DONE ===');
+          })();
+          "
+      - uses: actions/upload-artifact@v4
+        with:
+          name: live-screenshots
+          path: '*.png'
+          retention-days: 7

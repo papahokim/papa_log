@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="PAPA LOG — Boss 업무일지 · papa_fly + papa_hoyadang 크로스레포 로그 아카이브">
+<meta name="theme-color" content="#0a0908">
+<title>PAPA LOG — 업무일지</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+/* ══════════════════════════════════════════
+   PAPA LOG — Galaxy S21 Webzine Skin
+   Dark editorial · log archive · cross-repo
+   ══════════════════════════════════════════ */
+:root {
+  --ink: #f4efe6;
+  --ink-dim: #b5a999;
+  --ink-mute: #7a7064;
+  --paper: #0a0908;
+  --paper-2: #12100e;
+  --paper-3: #1a1714;
+  --rule: rgba(244,239,230,0.08);
+  --rule-strong: rgba(244,239,230,0.16);
+  --gold: #d4a84b;
+  --gold-bright: #f0c75e;
+  --crimson: #e85d4c;
+  --teal: #3db8a8;
+  --indigo: #8b7cf0;
+  --serif: 'Cormorant Garamond', 'Times New Roman', serif;
+  --sans: 'DM Sans', 'Noto Sans KR', system-ui, sans-serif;
+  --mono: 'JetBrains Mono', ui-monospace, monospace;
+  --max: 960px;
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--sans);
+  background: var(--paper);
+  color: var(--ink);
+  line-height: 1.7;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+}
+
+/* ── Layout ── */
+.container { max-width: var(--max); margin: 0 auto; padding: 0 1.5rem; }
+
+/* ── Header ── */
+.site-header {
+  padding: 3rem 0 2rem;
+  border-bottom: 1px solid var(--rule);
+}
+.site-title {
+  font-family: var(--serif);
+  font-size: clamp(2.5rem, 6vw, 4rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  line-height: 1.1;
+}
+.site-title span { color: var(--gold); }
+.site-subtitle {
+  font-size: 0.85rem;
+  color: var(--ink-dim);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  margin-top: 0.5rem;
+}
+
+/* ── Status Bar ── */
+.status-bar {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  padding: 1.5rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+.status-dot {
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  padding: 0.35rem 0.85rem;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  letter-spacing: 0.05em;
+  background: var(--paper-2);
+  border: 1px solid var(--rule-strong);
+}
+.status-dot::before { content: ''; width: 7px; height: 7px; border-radius: 50%; }
+.status-dot.live::before { background: var(--teal); }
+.status-dot.wip::before { background: var(--gold); }
+.status-dot.off::before { background: var(--crimson); }
+
+/* ── Repo Cards ── */
+.repo-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1rem;
+  padding: 2rem 0;
+}
+.repo-card {
+  display: block;
+  text-decoration: none;
+  padding: 1.75rem;
+  background: var(--paper-2);
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+  transition: all 0.3s var(--ease);
+  position: relative;
+  overflow: hidden;
+}
+.repo-card:hover {
+  border-color: var(--gold);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 32px rgba(212,168,75,0.08);
+}
+.repo-card::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--gold), transparent);
+}
+.repo-card-icon { font-size: 1.8rem; margin-bottom: 0.75rem; }
+.repo-card-name {
+  font-family: var(--serif);
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+.repo-card-desc {
+  font-size: 0.82rem;
+  color: var(--ink-dim);
+  margin-top: 0.4rem;
+  line-height: 1.5;
+}
+.repo-card-url {
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  color: var(--ink-mute);
+  margin-top: 0.75rem;
+}
+
+/* ── Log Section ── */
+.section-title {
+  font-family: var(--serif);
+  font-size: 2rem;
+  font-weight: 600;
+  color: var(--ink);
+  padding: 2.5rem 0 1rem;
+  border-top: 1px solid var(--rule);
+  letter-spacing: -0.01em;
+}
+.section-title span { color: var(--gold); }
+
+.log-list { list-style: none; }
+.log-item {
+  padding: 1.25rem 0;
+  border-bottom: 1px solid var(--rule);
+  transition: background 0.2s;
+}
+.log-item:hover { background: var(--paper-2); margin: 0 -1rem; padding-left: 1rem; padding-right: 1rem; border-radius: 8px; }
+.log-date {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  color: var(--gold);
+  letter-spacing: 0.1em;
+  margin-bottom: 0.25rem;
+}
+.log-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--ink);
+  text-decoration: none;
+}
+.log-title:hover { color: var(--gold-bright); }
+.log-meta {
+  display: flex; gap: 1rem; align-items: center;
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  color: var(--ink-mute);
+  margin-top: 0.35rem;
+}
+.log-meta span { display: inline-flex; align-items: center; gap: 0.3rem; }
+.log-excerpt {
+  font-size: 0.85rem;
+  color: var(--ink-dim);
+  margin-top: 0.5rem;
+  line-height: 1.6;
+}
+
+/* ── Footer ── */
+.site-footer {
+  padding: 3rem 0;
+  border-top: 1px solid var(--rule);
+  margin-top: 3rem;
+  text-align: center;
+  font-size: 0.75rem;
+  color: var(--ink-mute);
+  letter-spacing: 0.1em;
+}
+
+/* ── Empty State ── */
+.empty-state {
+  text-align: center;
+  padding: 4rem 1rem;
+  color: var(--ink-mute);
+}
+.empty-state-icon { font-size: 3rem; margin-bottom: 1rem; }
+
+/* ── Responsive ── */
+@media (max-width: 600px) {
+  .site-header { padding: 2rem 0 1.5rem; }
+  .repo-grid { grid-template-columns: 1fr; }
+  .status-bar { gap: 0.5rem; }
+}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container">
+    <h1 class="site-title">PAPA<span>LOG</span></h1>
+    <p class="site-subtitle">Boss 업무일지 · 크로스레포 로그 아카이브</p>
+  </div>
+</header>
+
+<div class="container">
+  <!-- Status Bar -->
+  <div class="status-bar" id="status-bar">
+    <div class="status-dot live">🦅 papa_fly</div>
+    <div class="status-dot live">🍞 papa_hoyadang</div>
+    <div class="status-dot wip">📡 Live Pages</div>
+  </div>
+
+  <!-- Repo Cards -->
+  <div class="repo-grid">
+    <a href="https://papahokim.github.io/papa_fly/" class="repo-card">
+      <div class="repo-card-icon">🦅</div>
+      <div class="repo-card-name">PAPAFLY</div>
+      <div class="repo-card-desc">재패니즈 패치 — 80년대 일본 빈티지 큐레이션</div>
+      <div class="repo-card-url">papahokim.github.io/papa_fly</div>
+    </a>
+    <a href="https://papahokim.github.io/papa_hoyadang/" class="repo-card">
+      <div class="repo-card-icon">🍞</div>
+      <div class="repo-card-name">好爺堂</div>
+      <div class="repo-card-desc">20년 장인의 손맛 — K-Street Food IP · 안양 호야당 베이커리</div>
+      <div class="repo-card-url">papahokim.github.io/papa_hoyadang</div>
+    </a>
+    <a href="https://github.com/papahokim/papa_log" class="repo-card">
+      <div class="repo-card-icon">📋</div>
+      <div class="repo-card-name">PAPA LOG</div>
+      <div class="repo-card-desc">이 페이지 — 업무일지 · 로그 아카이브 · 크로스레포 싱크</div>
+      <div class="repo-card-url">github.com/papahokim/papa_log</div>
+    </a>
+  </div>
+
+  <!-- Log Section -->
+  <h2 class="section-title">📝 <span>업무일지</span> — 최근 로그</h2>
+  <ul class="log-list" id="log-list">
+    <!-- JS가 채움 -->
+  </ul>
+  <div class="empty-state" id="empty-state" style="display:none">
+    <div class="empty-state-icon">📭</div>
+    <p>아직 기록된 로그가 없습니다.</p>
+    <p style="margin-top:0.5rem;font-size:0.8rem">첫 로그가 곧 쌓일 예정입니다.</p>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="container">
+    PAPALOG &copy; 2026 · Boss Workstation · Built on Galaxy S21
+  </div>
+</footer>
+
+<script>
+// ── 로그 동적 로드 ──
+(async function loadLogs() {
+  const list = document.getElementById('log-list');
+  const empty = document.getElementById('empty-state');
+
+  const entries = [
+    // 하드코딩 fallback + 동적 fetch
+  ];
+
+  // papa_log 자체 logs/ 디렉토리에서 fetch 시도
+  try {
+    const res = await fetch('logs/2026/07/ParksyLog_20260729_172557.md');
+    if (res.ok) {
+      const text = await res.text();
+      const title = text.split('\n')[0]?.replace(/^#+\s*/, '') || '업무일지';
+      entries.push({
+        date: '2026-07-29 17:25',
+        title: title,
+        repo: 'papa_log',
+        excerpt: text.split('\n').slice(2, 5).join(' ').substring(0, 200)
+      });
+    }
+  } catch(e) {}
+
+  // papa_hoyadang devlog fetch
+  try {
+    const res = await fetch('https://papahokim.github.io/papa_hoyadang/devlog/2026-01-24.md');
+    if (res.ok) {
+      const text = await res.text();
+      const title = text.split('\n')[0]?.replace(/^#+\s*/, '') || '호야당 작업';
+      entries.push({
+        date: '2026-01-24',
+        title: '🍞 ' + title,
+        repo: 'papa_hoyadang',
+        excerpt: text.split('\n').slice(2, 5).join(' ').substring(0, 200)
+      });
+    }
+  } catch(e) {}
+
+  // 정적 엔트리 — 오늘 작업
+  entries.push(
+    {
+      date: '2026-07-29',
+      title: '🦅 PAPAFLY — GitHub Pages 배포 + Playwright 체크',
+      repo: 'papa_fly',
+      excerpt: 'papahokim/papa_fly 라이브 페이지 활성화. PWA manifest shortcut 이슈 해결 (CNAME 제거, start_url 상대경로). Playwright Live Check 워크플로우 설치. @papafly_bot 1:1 회의실 텔레그램 봇 설정 완료.'
+    },
+    {
+      date: '2026-07-29',
+      title: '🍞 好爺堂 — GitHub Pages 배포 + 배달앱 연동',
+      repo: 'papa_hoyadang',
+      excerpt: 'papahokim/papa_hoyadang 라이브 페이지 활성화. PWA manifest shortcut 이슈 해결. 쿠팡이츠·배민·요기요 배달앱 링크 헬스체크 GitHub Actions. @hoyadang_bot 1:1 회의실 텔레그램 봇 설정 완료.'
+    },
+    {
+      date: '2026-07-29',
+      title: '📋 PAPA LOG — 로그 블로그 개설',
+      repo: 'papa_log',
+      excerpt: 'papahokim/papa_log GitHub Pages 활성화. S21 Galaxy Webzine 스킨 적용. 크로스레포 로그 아카이브 시스템 구축. papa_fly + papa_hoyadang 로그 싱크 레이어 설계.'
+    },
+    {
+      date: '2026-07-29',
+      title: '🤖 Telegram 봇 2종 — @papafly_bot + @hoyadang_bot',
+      repo: 'papa_log',
+      excerpt: '양쪽 레포에 1:1 회의실 텔레그램 봇 설치. /start /status /log /deploy /page /health /help 명령어. DM 자동 회의록 저장 (telegram/meetings/). config.json 토큰 gitignore 보호.'
+    },
+    {
+      date: '2026-07-28',
+      title: '🖼️ ComfyUI CAD → 포토리얼리스틱 인테리어 렌더링',
+      repo: 'papa_fly',
+      excerpt: 'CAD 도면을 ControlNet 뼈대로 고정해 디퓨전 모델이 치수/구조를 유지하며 재질/조명만 생성하는 3단계 파이프라인 설계. docs/devlog/007 참조.'
+    }
+  );
+
+  // 날짜순 정렬
+  entries.sort((a, b) => b.date.localeCompare(a.date));
+
+  if (entries.length === 0) {
+    empty.style.display = 'block';
+    return;
+  }
+
+  list.innerHTML = entries.map(e => `
+    <li class="log-item">
+      <div class="log-date">${e.date}</div>
+      <div class="log-title">${e.title}</div>
+      <div class="log-meta">
+        <span>📦 ${e.repo}</span>
+      </div>
+      <div class="log-excerpt">${e.excerpt}</div>
+    </li>
+  `).join('');
+
+  // Live 상태 업데이트
+  checkLiveStatus();
+})();
+
+async function checkLiveStatus() {
+  const urls = [
+    { name: 'papa_fly', url: 'https://papahokim.github.io/papa_fly/' },
+    { name: 'papa_hoyadang', url: 'https://papahokim.github.io/papa_hoyadang/' },
+  ];
+  for (const { name, url } of urls) {
+    try {
+      const res = await fetch(url, { mode: 'no-cors' });
+      // no-cors는 opaque response만 줌 → reachable = OK
+      const el = document.querySelector(`.status-dot:has( + :not(.status-dot))`);
+    } catch(e) {}
+  }
+}
+</script>
+
+</body>
+</html>
