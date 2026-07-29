@@ -1,134 +1,84 @@
-<!DOCTYPE html>
-<html lang="ko" data-theme="dark">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>📋 ParksyLog Webzine — VOL.01</title>
-<meta name="description" content="박씨캡처 대화 로그 웹진 — 사진·그림·전시·영어">
+<!DOCTYPE html><html lang="ko" data-theme="dark"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>PAPALOG Webzine — VOL.02</title>
+<meta name="description" content="PAPALOG — 호야당 아저씨의 업무일지 웹진. 사진·그림·영어·브랜딩 로그.">
 <meta name="theme-color" content="#0a0908">
-<meta property="og:title" content="ParksyLog Webzine VOL.01">
-<meta property="og:description" content="박씨캡처로 기록된 2026-07-29 대화 로그 — 사진·수채화·서울레트로·P&P전시·영어로드맵">
+<meta property="og:title" content="PAPALOG Webzine VOL.02">
+<meta property="og:description" content="PAPAFLY 업무일지 · 사진×그림 · HOYA 브랜딩 · 영어 로드맵">
 <meta property="og:type" content="website">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
 <style>
-:root {
-  --ink:#f4efe6;--ink-dim:#b5a999;--ink-mute:#7a7064;
-  --paper:#0a0908;--paper-2:#12100e;--paper-3:#1a1714;
-  --rule:rgba(244,239,230,.08);--rule-strong:rgba(244,239,230,.16);
-  --gold:#d4a84b;--gold-bright:#f0c75e;
-  --crimson:#e85d4c;--teal:#3db8a8;--indigo:#8b7cf0;--rose:#e8967a;--mint:#7ac5a8;
-  --serif:'Cormorant Garamond','Times New Roman',serif;
-  --sans:'DM Sans','Noto Sans KR',system-ui,sans-serif;
-  --mono:'JetBrains Mono',ui-monospace,monospace;
-  --max:900px;--ease:cubic-bezier(0.16,1,0.3,1);
-}
+:root{--ink:#f4efe6;--ink-dim:#b5a999;--ink-mute:#7a7064;--paper:#0a0908;--paper-2:#12100e;--paper-3:#1a1714;--rule:rgba(244,239,230,.07);--rule-strong:rgba(244,239,230,.14);--gold:#d4a84b;--gold-bright:#f0c75e;--serif:'Cormorant Garamond','Times New Roman',serif;--sans:'DM Sans','Noto Sans KR',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace;--max:880px;--ease:cubic-bezier(0.16,1,0.3,1)}
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{font-family:var(--sans);background:var(--paper);color:var(--ink);line-height:1.75;min-height:100vh;overflow-x:hidden}
 .container{max-width:var(--max);margin:0 auto;padding:0 1.5rem}
+.hero{position:relative;padding:3.5rem 0 2.5rem;text-align:center;border-bottom:1px solid var(--rule)}
+.hero::after{content:'';position:absolute;top:-30%;left:50%;transform:translateX(-50%);width:500px;height:500px;background:radial-gradient(circle,rgba(212,168,75,.06) 0%,transparent 60%);pointer-events:none}
+.hero-badge{display:inline-block;padding:.3rem .9rem;border:1px solid var(--gold);border-radius:20px;font-family:var(--mono);font-size:.62rem;color:var(--gold);letter-spacing:.18em;margin-bottom:1.2rem}
+.hero h1{font-family:var(--serif);font-size:clamp(3rem,7vw,5rem);font-weight:700;letter-spacing:-.02em;line-height:1.08}
+.hero h1 em{font-style:italic;color:var(--gold)}
+.hero-sub{margin-top:1rem;font-size:.8rem;color:var(--ink-dim);line-height:1.6}
+.hero-sub a{color:var(--gold-bright);text-decoration:none}
+.hero-line{width:40px;height:1px;background:var(--gold);margin:1.5rem auto 0}
 
-/* Grid noise overlay */
-body::before{content:'';position:fixed;top:0;left:0;width:100%;height:100%;opacity:.03;pointer-events:none;z-index:999;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.featured{display:block;text-decoration:none;color:inherit;margin:2rem 0;padding:2rem;background:var(--paper-2);border:1px solid var(--rule-strong);border-radius:16px;transition:all .4s var(--ease)}
+.featured:hover{transform:translateY(-4px);box-shadow:0 16px 48px rgba(0,0,0,.5);border-color:var(--gold)}
+.featured-badge{font-family:var(--mono);font-size:.6rem;color:var(--gold);letter-spacing:.1em;margin-bottom:.5rem}
+.featured h2{font-family:var(--serif);font-size:1.8rem;font-weight:700;line-height:1.2;margin-bottom:.5rem}
+.featured h2 span{color:var(--gold)}
+.featured p{font-size:.85rem;color:var(--ink-dim);line-height:1.65}
 
-/* ── Hero ── */
-.hero{position:relative;padding:4rem 0 3rem;text-align:center;overflow:hidden}
-.hero::after{content:'';position:absolute;top:-40%;left:50%;transform:translateX(-50%);width:600px;height:600px;background:radial-gradient(circle,rgba(212,168,75,.06) 0%,transparent 60%);pointer-events:none}
-.hero-badge{display:inline-block;padding:.35rem 1rem;border:1px solid var(--gold);border-radius:20px;font-family:var(--mono);font-size:.65rem;color:var(--gold);letter-spacing:.2em;margin-bottom:1.5rem;animation:pulse 3s ease-in-out infinite}
-@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(212,168,75,.2)}50%{box-shadow:0 0 20px 4px rgba(212,168,75,.1)}}
-.hero h1{font-family:var(--serif);font-size:clamp(3rem,7vw,5.5rem);font-weight:700;letter-spacing:-.02em;line-height:1.05}
-.hero h1 .gold{color:var(--gold);font-style:italic}
-.hero-sub{margin-top:1.25rem;font-size:.82rem;color:var(--ink-dim);letter-spacing:.06em;line-height:1.6}
-.hero-line{width:40px;height:1px;background:var(--gold);margin:2rem auto 0}
+.art-list{padding:0 0 3rem;display:flex;flex-direction:column;gap:.75rem}
+.art-card{display:flex;gap:1.5rem;padding:1.1rem 0;border-bottom:1px solid var(--rule);text-decoration:none;color:inherit;transition:all .3s;align-items:center}
+.art-card:hover{padding-left:1rem;padding-right:1rem;margin:0 -1rem;background:var(--paper-2);border-radius:12px;border-bottom-color:transparent}
+.art-time{font-family:var(--mono);font-size:.65rem;color:var(--gold);min-width:55px;letter-spacing:.05em}
+.art-info{flex:1}
+.art-card h3{font-size:.92rem;font-weight:600;color:var(--ink)}
+.art-card .desc{font-size:.73rem;color:var(--ink-mute);margin-top:.12rem}
+.art-card .arrow{font-size:1.2rem;color:var(--gold);opacity:0;transition:all .3s}
+.art-card:hover .arrow{opacity:1}
 
-/* ── Issue cards ── */
-.issues{padding:0 0 4rem}
-.issue-card{display:grid;grid-template-columns:100px 1fr;gap:2rem;padding:2rem 0;border-bottom:1px solid var(--rule);text-decoration:none;color:inherit;cursor:pointer;transition:all .35s var(--ease);position:relative}
-.issue-card:hover{padding-left:1.5rem;padding-right:1.5rem;margin:0 -1.5rem;background:var(--paper-2);border-radius:16px;border-bottom-color:transparent}
-.issue-num{font-family:var(--serif);font-size:4.5rem;font-weight:700;line-height:1;text-align:right;align-self:center;transition:all .4s}
-.issue-card:nth-child(1) .issue-num{color:var(--rose)}.issue-card:nth-child(2) .issue-num{color:var(--teal)}.issue-card:nth-child(3) .issue-num{color:var(--indigo)}
-.issue-card:hover .issue-num{transform:scale(1.08)}
-.issue-time{font-family:var(--mono);font-size:.65rem;color:var(--gold);letter-spacing:.12em;margin-bottom:.4rem}
-.issue-title{font-family:var(--serif);font-size:1.8rem;font-weight:600;line-height:1.2;margin-bottom:.5rem}
-.issue-title span{color:var(--gold)}
-.issue-desc{font-size:.85rem;color:var(--ink-dim);line-height:1.65;margin-bottom:.75rem}
-.issue-tags{display:flex;gap:.5rem;flex-wrap:wrap}
-.issue-tag{font-size:.62rem;padding:.2rem .7rem;border:1px solid var(--rule-strong);border-radius:12px;color:var(--ink-mute);letter-spacing:.05em;transition:all .2s}
-.issue-card:hover .issue-tag{border-color:rgba(255,255,255,.15);color:var(--ink-dim)}
-.issue-arrow{position:absolute;right:0;top:50%;transform:translateY(-50%);font-size:1.5rem;color:var(--gold);opacity:0;transition:all .4s}
-.issue-card:hover .issue-arrow{opacity:1;right:1rem}
+.repo-bar{display:flex;gap:.75rem;justify-content:center;padding:0 0 2rem;flex-wrap:wrap}
+.repo-link{font-family:var(--mono);font-size:.65rem;color:var(--ink-mute);text-decoration:none;padding:.35rem .85rem;border:1px solid var(--rule);border-radius:20px;transition:all .2s}
+.repo-link:hover{border-color:var(--gold);color:var(--gold)}
 
-/* ── Footer ── */
-.footer{padding:3rem 0;text-align:center;font-size:.68rem;color:var(--ink-mute);letter-spacing:.1em;border-top:1px solid var(--rule)}
-.footer a{color:var(--gold);text-decoration:none}
-.footer a:hover{text-decoration:underline}
+footer{padding:3rem 0;text-align:center;font-size:.65rem;color:var(--ink-mute);border-top:1px solid var(--rule);letter-spacing:.06em}
+footer a{color:var(--gold);text-decoration:none}
 
-@media(max-width:600px){
-  .issue-card{grid-template-columns:1fr;gap:.5rem;padding:1.5rem 0}
-  .issue-num{text-align:left;font-size:3rem}
-  .hero{padding:2.5rem 0 2rem}
-}
+@media(max-width:600px){.art-card{flex-wrap:wrap;gap:.5rem}.featured{padding:1.5rem}}
 </style>
-</head>
-<body>
+</head><body>
 <div class="container">
 <header class="hero">
-  <div class="hero-badge">📱 PARKSYCAPTURE · VOL.01</div>
-  <h1>Parksy<span class="gold">Log</span></h1>
-  <p class="hero-sub">2026년 7월 29일 · 박씨캡처로 기록된 대화 로그 웹진<br>사진 · 그림 · 전시 · 언어 — 브라더의 하루를 담다</p>
+  <div class="hero-badge">🦅 PAPAFLY · VOL.02</div>
+  <h1>PAPA<em>LOG</em></h1>
+  <p class="hero-sub">호야당 아저씨의 업무일지 웹진<br>
+  <a href="https://papahokim.github.io/papa_fly/">🦅 PAPAFLY</a> · <a href="https://papahokim.github.io/papa_hoyadang/">🍞 好爺堂</a> · 📋 로그 아카이브</p>
   <div class="hero-line"></div>
 </header>
 
-<div class="issues">
-  <a href="articles/01-paint-and-picture.html" class="issue-card">
-    <div class="issue-num">01</div>
-    <div>
-      <div class="issue-time">19:48 KST · 18KB · ParksyCap</div>
-      <h2 class="issue-title">사진과 그림이 <span>대화하는</span> 전시</h2>
-      <p class="issue-desc">P&P (Paint & Picture) — 사진은 현실을 기록하고, 그림은 그 현실을 다시 해석한다. 어떤 것은 수채화, 어떤 것은 나이프 유화, 어떤 것은 판화. 작가의 해석이 들어가는 전시 철학.</p>
-      <div class="issue-tags"><span class="issue-tag">🎨 전시기획</span><span class="issue-tag">📷 사진</span><span class="issue-tag">🖌️ 수채화</span><span class="issue-tag">🖼️ P&P</span></div>
-    </div>
-    <div class="issue-arrow">→</div>
-  </a>
+<a href="articles/04-hoya-brand.html" class="featured">
+  <div class="featured-badge">20:16 KST · 최신</div>
+  <h2>HOYA <span>Studio</span> — 두 번째 인생, 브랜드가 되다</h2>
+  <p>65세라는 숫자 대신 Life Creator HOYA. 아틀리에부터 스튜디오까지 — 음악·그림·글·사진·호야당을 한 이름에 담다.</p>
+</a>
 
-  <a href="articles/02-seoul-time.html" class="issue-card">
-    <div class="issue-num">02</div>
-    <div>
-      <div class="issue-time">19:47 KST · 11KB · ParksyCap</div>
-      <h2 class="article-title">서울, <span>시간이 남긴</span> 것들</h2>
-      <p class="issue-desc">제주도 사진 + 수채화 + 서래마을 스냅. '레트로'는 유행을 타지만, '시간이 남긴 것들'은 10년 뒤에도 20년 뒤에도 읽히는 제목. 담쟁이·벽돌·골목 — 시간이 주인공이다.</p>
-      <div class="issue-tags"><span class="issue-tag">📷 사진</span><span class="issue-tag">🎨 수채화</span><span class="issue-tag">🏘️ 서래마을</span><span class="issue-tag">📝 네이버블로그</span></div>
-    </div>
-    <div class="issue-arrow">→</div>
-  </a>
-
-  <a href="articles/03-english-roadmap.html" class="issue-card">
-    <div class="issue-num">03</div>
-    <div>
-      <div class="issue-time">17:25 KST · 8KB · ParksyCap</div>
-      <h2 class="article-title"><span>65세 초보</span>를 위한 1년 영어 로드맵</h2>
-      <p class="issue-desc">세계 여행 + 유튜브 + 호야당 소개 + 기본 의사소통. 52주 완전 로드맵 × 첫 100일 프로젝트 × 하루 1시간 루틴. "교과서 영어보다 여행·빵집·유튜브 중심 영어."</p>
-      <div class="issue-tags"><span class="issue-tag">🇬🇧 영어</span><span class="issue-tag">🗺️ 로드맵</span><span class="issue-tag">📅 52주</span><span class="issue-tag">🔥 100일</span></div>
-    </div>
-    <div class="issue-arrow">→</div>
-  </a>
-</div>
+<div class="art-list">
+  <a href="articles/05-photo-to-paint.html" class="art-card"><div class="art-time">20:14</div><div class="art-info"><h3>🎨 사진×그림 재료 매칭 가이드</h3><div class="desc">수채화·유화·나이프·아크릴·판화 — 사진마다 최적의 화실을 찾는 분류법</div></div><div class="arrow">→</div></a>
+  <a href="articles/01-paint-and-picture.html" class="art-card"><div class="art-time">19:48</div><div class="art-info"><h3>🖼️ P&P — 사진과 그림이 대화하는 전시</h3><div class="desc">경쟁 아닌 공존의 전시 철학 · 사진마다 다른 재료 선택</div></div><div class="arrow">→</div></a>
+  <a href="articles/02-seoul-time.html" class="art-card"><div class="art-time">19:47</div><div class="art-info"><h3>📷 서울, 시간이 남긴 것들</h3><div class="desc">서래마을 스냅 · 수채화 · 네이버블로그 시리즈 구상</div></div><div class="arrow">→</div></a>
+  <a href="articles/03-english-roadmap.html" class="art-card"><div class="art-time">17:25</div><div class="art-info"><h3>🇬🇧 65세 초보 1년 영어 로드맵</h3><div class="desc">세계 여행 + 유튜브 + 호야당 소개를 위한 52주 완전 플랜</div></div><div class="arrow">→</div></a>
 </div>
 
-<footer class="footer"><div class="container">
-  ParksyLog Webzine VOL.01 · 2026-07-29 · <a href="https://github.com/papahokim/papa_log">github.com/papahokim/papa_log</a><br>
-  박씨캡처(ParksyCapture) → Android Share → Markdown → GitHub Pages 발행
-</div></footer>
-
+<div class="repo-bar">
+  <a href="https://papahokim.github.io/papa_fly/" class="repo-link">🦅 PAPAFLY</a>
+  <a href="https://papahokim.github.io/papa_hoyadang/" class="repo-link">🍞 好爺堂</a>
+  <a href="https://github.com/papahokim/papa_log" class="repo-link">📋 GitHub</a>
+</div>
+</div>
+<footer><div class="container">PAPALOG Webzine VOL.02 · 2026-07-29 · <a href="https://github.com/papahokim/papa_log">papahokim/papa_log</a></div></footer>
 <script>
-// Subtle parallax on hero
-document.addEventListener('mousemove',e=>{
-  const h=document.querySelector('.hero');
-  const x=(e.clientX-window.innerWidth/2)/80,y=(e.clientY-window.innerHeight/2)/80;
-  h.style.setProperty('--mx',x+'px');h.style.setProperty('--my',y+'px');
-});
-// Fade cards on scroll
-const obs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.style.opacity='1';e.target.style.transform='translateY(0)';obs.unobserve(e.target)}})});
-document.querySelectorAll('.issue-card').forEach((c,i)=>{c.style.opacity='0';c.style.transform='translateY(30px)';c.style.transition=`all .6s cubic-bezier(0.16,1,0.3,1) ${i*.12}s`;obs.observe(c)});
+document.querySelectorAll('.art-card,.featured').forEach((c,i)=>{c.style.opacity='0';c.style.transform='translateY(20px)';c.style.transition=`all .5s cubic-bezier(0.16,1,0.3,1) ${i*.1}s`;requestAnimationFrame(()=>{c.style.opacity='1';c.style.transform='translateY(0)'})});
 </script>
-</body>
-</html>
+</body></html>
