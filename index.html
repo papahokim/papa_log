@@ -3,17 +3,18 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="PAPA LOG — Boss 업무일지 · papa_fly + papa_hoyadang 크로스레포 로그 아카이브">
+<meta name="description" content="PAPALOG — Boss 업무일지 · 영어학습 로드맵 · 크로스레포 아카이브">
 <meta name="theme-color" content="#0a0908">
-<title>PAPA LOG — 업무일지</title>
+<meta property="og:title" content="PAPALOG — 업무일지">
+<meta property="og:description" content="Boss 업무일지 · 영어학습 로드맵 · 크로스레포 아카이브">
+<meta property="og:type" content="website">
+<title>PAPALOG — 업무일지</title>
+
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📋</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
 <style>
-/* ══════════════════════════════════════════
-   PAPA LOG — Galaxy S21 Webzine Skin
-   Dark editorial · log archive · cross-repo
-   ══════════════════════════════════════════ */
 :root {
   --ink: #f4efe6;
   --ink-dim: #b5a999;
@@ -28,6 +29,9 @@
   --crimson: #e85d4c;
   --teal: #3db8a8;
   --indigo: #8b7cf0;
+  --blue: #5b9bd5;
+  --green: #6baf5e;
+  --orange: #e0915a;
   --serif: 'Cormorant Garamond', 'Times New Roman', serif;
   --sans: 'DM Sans', 'Noto Sans KR', system-ui, sans-serif;
   --mono: 'JetBrains Mono', ui-monospace, monospace;
@@ -45,346 +49,667 @@ body {
   -webkit-font-smoothing: antialiased;
   min-height: 100vh;
 }
-
-/* ── Layout ── */
 .container { max-width: var(--max); margin: 0 auto; padding: 0 1.5rem; }
 
-/* ── Header ── */
-.site-header {
+/* ── HERO ── */
+.hero {
   padding: 3rem 0 2rem;
   border-bottom: 1px solid var(--rule);
-}
-.site-title {
-  font-family: var(--serif);
-  font-size: clamp(2.5rem, 6vw, 4rem);
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  color: var(--ink);
-  line-height: 1.1;
-}
-.site-title span { color: var(--gold); }
-.site-subtitle {
-  font-size: 0.85rem;
-  color: var(--ink-dim);
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
-  margin-top: 0.5rem;
-}
-
-/* ── Status Bar ── */
-.status-bar {
-  display: flex;
-  gap: 0.75rem;
-  flex-wrap: wrap;
-  padding: 1.5rem 0;
-  border-bottom: 1px solid var(--rule);
-}
-.status-dot {
-  display: inline-flex; align-items: center; gap: 0.4rem;
-  padding: 0.35rem 0.85rem;
-  border-radius: 20px;
-  font-size: 0.75rem;
-  letter-spacing: 0.05em;
-  background: var(--paper-2);
-  border: 1px solid var(--rule-strong);
-}
-.status-dot::before { content: ''; width: 7px; height: 7px; border-radius: 50%; }
-.status-dot.live::before { background: var(--teal); }
-.status-dot.wip::before { background: var(--gold); }
-.status-dot.off::before { background: var(--crimson); }
-
-/* ── Repo Cards ── */
-.repo-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: 1rem;
-  padding: 2rem 0;
-}
-.repo-card {
-  display: block;
-  text-decoration: none;
-  padding: 1.75rem;
-  background: var(--paper-2);
-  border: 1px solid var(--rule);
-  border-radius: 12px;
-  transition: all 0.3s var(--ease);
   position: relative;
   overflow: hidden;
 }
-.repo-card:hover {
-  border-color: var(--gold);
-  transform: translateY(-2px);
-  box-shadow: 0 8px 32px rgba(212,168,75,0.08);
+.hero::after {
+  content: ''; position: absolute; top: -50%; right: -20%;
+  width: 400px; height: 400px;
+  background: radial-gradient(circle, rgba(212,168,75,0.06) 0%, transparent 70%);
+  pointer-events: none;
 }
-.repo-card::before {
-  content: '';
-  position: absolute; top: 0; left: 0; right: 0;
-  height: 3px;
-  background: linear-gradient(90deg, var(--gold), transparent);
-}
-.repo-card-icon { font-size: 1.8rem; margin-bottom: 0.75rem; }
-.repo-card-name {
+.hero-title {
   font-family: var(--serif);
-  font-size: 1.5rem;
-  font-weight: 600;
-  color: var(--ink);
+  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
 }
-.repo-card-desc {
-  font-size: 0.82rem;
-  color: var(--ink-dim);
-  margin-top: 0.4rem;
-  line-height: 1.5;
-}
-.repo-card-url {
-  font-family: var(--mono);
-  font-size: 0.7rem;
-  color: var(--ink-mute);
-  margin-top: 0.75rem;
+.hero-title em { font-style: italic; color: var(--gold); }
+.hero-sub {
+  display: flex; gap: 1rem; flex-wrap: wrap;
+  margin-top: 1rem;
+  font-size: 0.82rem; color: var(--ink-dim);
+  letter-spacing: 0.08em;
 }
 
-/* ── Log Section ── */
+/* ── STATS ROW ── */
+.stats-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 0.75rem;
+  padding: 1.5rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+.stat-card {
+  padding: 1rem 1.25rem;
+  background: var(--paper-2);
+  border: 1px solid var(--rule-strong);
+  border-radius: 10px;
+  text-align: center;
+  transition: border-color 0.3s;
+}
+.stat-card:hover { border-color: var(--gold); }
+.stat-num {
+  font-family: var(--serif);
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: var(--gold);
+  line-height: 1.2;
+}
+.stat-label {
+  font-size: 0.7rem; color: var(--ink-mute);
+  letter-spacing: 0.1em; text-transform: uppercase;
+  margin-top: 0.3rem;
+}
+
+/* ── SECTION ── */
+.section {
+  padding: 2.5rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+.section-header {
+  display: flex; align-items: center; gap: 0.75rem;
+  margin-bottom: 1.5rem;
+  cursor: pointer;
+  user-select: none;
+}
+.section-header:hover .section-icon { transform: scale(1.1); }
+.section-icon {
+  font-size: 1.5rem; transition: transform 0.2s;
+}
 .section-title {
   font-family: var(--serif);
-  font-size: 2rem;
+  font-size: 1.8rem;
   font-weight: 600;
   color: var(--ink);
-  padding: 2.5rem 0 1rem;
-  border-top: 1px solid var(--rule);
-  letter-spacing: -0.01em;
 }
-.section-title span { color: var(--gold); }
-
-.log-list { list-style: none; }
-.log-item {
-  padding: 1.25rem 0;
-  border-bottom: 1px solid var(--rule);
-  transition: background 0.2s;
-}
-.log-item:hover { background: var(--paper-2); margin: 0 -1rem; padding-left: 1rem; padding-right: 1rem; border-radius: 8px; }
-.log-date {
+.section-toggle {
+  margin-left: auto;
   font-family: var(--mono);
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   color: var(--gold);
-  letter-spacing: 0.1em;
-  margin-bottom: 0.25rem;
+  transition: transform 0.3s;
 }
-.log-title {
-  font-size: 1.1rem;
-  font-weight: 600;
+.section-toggle.open { transform: rotate(180deg); }
+.section-body { transition: max-height 0.5s var(--ease), opacity 0.3s; overflow: hidden; }
+.section-body.collapsed { max-height: 0 !important; opacity: 0; }
+
+/* ── TIMELINE ── */
+.timeline { position: relative; padding-left: 2rem; }
+.timeline::before {
+  content: ''; position: absolute; left: 0.5rem; top: 0; bottom: 0;
+  width: 1px; background: var(--rule-strong);
+}
+.timeline-item {
+  position: relative; padding: 1rem 0 1.5rem 1.5rem;
+}
+.timeline-item::before {
+  content: ''; position: absolute; left: -1.85rem; top: 1.35rem;
+  width: 10px; height: 10px; border-radius: 50%;
+  background: var(--paper);
+  border: 2px solid var(--gold);
+}
+.timeline-item.active::before { background: var(--gold); box-shadow: 0 0 8px rgba(212,168,75,0.4); }
+.timeline-phase {
+  font-family: var(--mono); font-size: 0.7rem;
+  color: var(--gold); letter-spacing: 0.1em;
+}
+.timeline-title {
+  font-size: 1.05rem; font-weight: 600; color: var(--ink);
+  margin: 0.2rem 0;
+}
+.timeline-desc {
+  font-size: 0.82rem; color: var(--ink-dim); line-height: 1.6;
+}
+
+/* ── PHASE GRID ── */
+.phase-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 0.75rem;
+}
+.phase-card {
+  padding: 1.25rem;
+  background: var(--paper-2);
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  border-left: 3px solid var(--gold);
+  transition: all 0.3s;
+}
+.phase-card:hover { border-color: var(--gold); transform: translateY(-1px); }
+.phase-card.week-1-4 { border-left-color: var(--crimson); }
+.phase-card.week-5-8 { border-left-color: var(--orange); }
+.phase-card.week-9-12 { border-left-color: var(--gold); }
+.phase-card.week-13-16 { border-left-color: var(--green); }
+.phase-card.week-17-20 { border-left-color: var(--teal); }
+.phase-card.week-21-24 { border-left-color: var(--blue); }
+.phase-card.week-25-28 { border-left-color: var(--indigo); }
+.phase-card.week-29-36 { border-left-color: var(--crimson); }
+.phase-card.week-37-44 { border-left-color: var(--orange); }
+.phase-card.week-45-52 { border-left-color: var(--gold-bright); }
+.phase-num {
+  font-family: var(--serif); font-size: 1.4rem; font-weight: 700; color: var(--ink);
+}
+.phase-goal { font-size: 0.85rem; color: var(--gold); margin: 0.3rem 0; }
+.phase-content { font-size: 0.78rem; color: var(--ink-dim); }
+
+/* ── SENTENCE CARDS ── */
+.sentence-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 0.6rem;
+}
+.sentence-card {
+  padding: 0.85rem 1rem;
+  background: var(--paper-2);
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  font-family: var(--sans);
+  font-size: 0.9rem;
   color: var(--ink);
-  text-decoration: none;
+  transition: all 0.25s;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
 }
-.log-title:hover { color: var(--gold-bright); }
-.log-meta {
-  display: flex; gap: 1rem; align-items: center;
-  font-family: var(--mono);
-  font-size: 0.7rem;
-  color: var(--ink-mute);
-  margin-top: 0.35rem;
+.sentence-card:hover { border-color: var(--gold); background: var(--paper-3); }
+.sentence-card:active { transform: scale(0.98); }
+.sentence-card .translation {
+  display: none; font-size: 0.75rem; color: var(--ink-dim); margin-top: 0.3rem;
+  padding-top: 0.3rem; border-top: 1px solid var(--rule);
 }
-.log-meta span { display: inline-flex; align-items: center; gap: 0.3rem; }
-.log-excerpt {
-  font-size: 0.85rem;
-  color: var(--ink-dim);
-  margin-top: 0.5rem;
-  line-height: 1.6;
+.sentence-card.revealed .translation { display: block; }
+.sentence-card .tap-hint {
+  position: absolute; top: 0.4rem; right: 0.6rem;
+  font-size: 0.6rem; color: var(--ink-mute); opacity: 0;
+  transition: opacity 0.2s;
 }
+.sentence-card:hover .tap-hint { opacity: 1; }
+
+/* ── DAILY ROUTINE ── */
+.routine-bars { display: flex; flex-direction: column; gap: 0.6rem; }
+.routine-bar {
+  display: flex; align-items: center; gap: 1rem;
+  padding: 0.9rem 1.2rem;
+  background: var(--paper-2);
+  border-radius: 8px;
+  border: 1px solid var(--rule);
+}
+.routine-time {
+  font-family: var(--mono); font-size: 0.8rem; color: var(--gold);
+  min-width: 55px;
+}
+.routine-fill {
+  flex: 1; height: 6px; background: var(--paper-3);
+  border-radius: 3px; overflow: hidden;
+}
+.routine-fill-bar {
+  height: 100%; border-radius: 3px;
+  background: linear-gradient(90deg, var(--gold), var(--gold-bright));
+  transition: width 1s var(--ease);
+}
+.routine-label {
+  font-size: 0.82rem; color: var(--ink-dim);
+  min-width: 180px;
+}
+
+/* ── LINK CARDS ── */
+.link-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 0.75rem;
+}
+.link-card {
+  display: flex; align-items: center; gap: 0.75rem;
+  padding: 1rem 1.25rem;
+  background: var(--paper-2);
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  text-decoration: none; color: var(--ink);
+  transition: all 0.3s;
+}
+.link-card:hover { border-color: var(--gold); }
+.link-card-emoji { font-size: 1.5rem; }
+.link-card-text { font-size: 0.9rem; font-weight: 500; }
+.link-card-sub { font-size: 0.7rem; color: var(--ink-mute); }
+
+/* ── REPO DASHBOARD ── */
+.repo-dash {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 0.75rem;
+}
+.repo-badge {
+  display: flex; align-items: center; gap: 0.75rem;
+  padding: 1rem 1.25rem;
+  background: var(--paper-2);
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  text-decoration: none; color: var(--ink);
+  transition: all 0.3s;
+}
+.repo-badge:hover { border-color: var(--gold); }
+.repo-badge-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--teal); flex-shrink: 0; }
+.repo-badge-info { flex: 1; }
+.repo-badge-name { font-size: 0.9rem; font-weight: 600; }
+.repo-badge-url { font-family: var(--mono); font-size: 0.65rem; color: var(--ink-mute); }
 
 /* ── Footer ── */
 .site-footer {
-  padding: 3rem 0;
-  border-top: 1px solid var(--rule);
-  margin-top: 3rem;
-  text-align: center;
-  font-size: 0.75rem;
-  color: var(--ink-mute);
-  letter-spacing: 0.1em;
+  padding: 3rem 0; text-align: center;
+  font-size: 0.72rem; color: var(--ink-mute); letter-spacing: 0.1em;
 }
 
-/* ── Empty State ── */
-.empty-state {
-  text-align: center;
-  padding: 4rem 1rem;
-  color: var(--ink-mute);
+/* ── Fade-in animation ── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
 }
-.empty-state-icon { font-size: 3rem; margin-bottom: 1rem; }
+.animate-in {
+  animation: fadeUp 0.6s var(--ease) forwards;
+}
 
 /* ── Responsive ── */
 @media (max-width: 600px) {
-  .site-header { padding: 2rem 0 1.5rem; }
-  .repo-grid { grid-template-columns: 1fr; }
-  .status-bar { gap: 0.5rem; }
+  .hero { padding: 2rem 0 1.5rem; }
+  .stats-row { grid-template-columns: repeat(3, 1fr); }
+  .phase-grid, .sentence-grid, .link-grid, .repo-dash { grid-template-columns: 1fr; }
+  .routine-bar { flex-wrap: wrap; }
+  .routine-label { min-width: auto; }
 }
+
+/* ── Tabs ── */
+.tabs { display: flex; gap: 0.25rem; margin-bottom: 1.5rem; flex-wrap: wrap; }
+.tab-btn {
+  padding: 0.5rem 1rem;
+  background: transparent; border: 1px solid var(--rule-strong);
+  border-radius: 20px; color: var(--ink-dim);
+  font-family: var(--sans); font-size: 0.78rem; cursor: pointer;
+  transition: all 0.2s;
+}
+.tab-btn:hover { border-color: var(--gold); color: var(--ink); }
+.tab-btn.active { background: var(--gold); color: var(--paper); border-color: var(--gold); font-weight: 600; }
+.tab-content { display: none; }
+.tab-content.active { display: block; }
 </style>
 </head>
 <body>
 
-<header class="site-header">
+<!-- ═══ HERO ═══ -->
+<header class="hero">
   <div class="container">
-    <h1 class="site-title">PAPA<span>LOG</span></h1>
-    <p class="site-subtitle">Boss 업무일지 · 크로스레포 로그 아카이브</p>
+    <h1 class="hero-title">PAPA<em>LOG</em></h1>
+    <div class="hero-sub">
+      <span>📋 Boss 업무일지</span><span>•</span>
+      <span>🇬🇧 영어학습 로드맵</span><span>•</span>
+      <span>📡 3-Repo Sync</span><span>•</span>
+      <span id="live-clock" style="font-family:var(--mono);color:var(--gold)"></span>
+    </div>
   </div>
 </header>
 
 <div class="container">
-  <!-- Status Bar -->
-  <div class="status-bar" id="status-bar">
-    <div class="status-dot live">🦅 papa_fly</div>
-    <div class="status-dot live">🍞 papa_hoyadang</div>
-    <div class="status-dot wip">📡 Live Pages</div>
-  </div>
 
-  <!-- Repo Cards -->
-  <div class="repo-grid">
-    <a href="https://papahokim.github.io/papa_fly/" class="repo-card">
-      <div class="repo-card-icon">🦅</div>
-      <div class="repo-card-name">PAPAFLY</div>
-      <div class="repo-card-desc">재패니즈 패치 — 80년대 일본 빈티지 큐레이션</div>
-      <div class="repo-card-url">papahokim.github.io/papa_fly</div>
-    </a>
-    <a href="https://papahokim.github.io/papa_hoyadang/" class="repo-card">
-      <div class="repo-card-icon">🍞</div>
-      <div class="repo-card-name">好爺堂</div>
-      <div class="repo-card-desc">20년 장인의 손맛 — K-Street Food IP · 안양 호야당 베이커리</div>
-      <div class="repo-card-url">papahokim.github.io/papa_hoyadang</div>
-    </a>
-    <a href="https://github.com/papahokim/papa_log" class="repo-card">
-      <div class="repo-card-icon">📋</div>
-      <div class="repo-card-name">PAPA LOG</div>
-      <div class="repo-card-desc">이 페이지 — 업무일지 · 로그 아카이브 · 크로스레포 싱크</div>
-      <div class="repo-card-url">github.com/papahokim/papa_log</div>
-    </a>
+<!-- ═══ STATS ROW ═══ -->
+<div class="stats-row animate-in">
+  <div class="stat-card">
+    <div class="stat-num">52</div>
+    <div class="stat-label">Weeks Roadmap</div>
   </div>
-
-  <!-- Log Section -->
-  <h2 class="section-title">📝 <span>업무일지</span> — 최근 로그</h2>
-  <ul class="log-list" id="log-list">
-    <!-- JS가 채움 -->
-  </ul>
-  <div class="empty-state" id="empty-state" style="display:none">
-    <div class="empty-state-icon">📭</div>
-    <p>아직 기록된 로그가 없습니다.</p>
-    <p style="margin-top:0.5rem;font-size:0.8rem">첫 로그가 곧 쌓일 예정입니다.</p>
+  <div class="stat-card">
+    <div class="stat-num">100</div>
+    <div class="stat-label">Day Project</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-num">10</div>
+    <div class="stat-label">Daily Sentences</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-num">3</div>
+    <div class="stat-label">Repos Active</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-num" id="stat-logs">2</div>
+    <div class="stat-label">Log Files</div>
   </div>
 </div>
 
-<footer class="site-footer">
-  <div class="container">
-    PAPALOG &copy; 2026 · Boss Workstation · Built on Galaxy S21
+<!-- ═══ REPO DASHBOARD ═══ -->
+<div class="section" style="padding:1.25rem 0;">
+  <div class="repo-dash">
+    <a href="https://papahokim.github.io/papa_fly/" class="repo-badge">
+      <div class="repo-badge-dot"></div>
+      <div class="repo-badge-info">
+        <div class="repo-badge-name">🦅 PAPAFLY</div>
+        <div class="repo-badge-url">papahokim.github.io/papa_fly</div>
+      </div>
+    </a>
+    <a href="https://papahokim.github.io/papa_hoyadang/" class="repo-badge">
+      <div class="repo-badge-dot"></div>
+      <div class="repo-badge-info">
+        <div class="repo-badge-name">🍞 好爺堂</div>
+        <div class="repo-badge-url">papahokim.github.io/papa_hoyadang</div>
+      </div>
+    </a>
+    <a href="https://github.com/papahokim/papa_log" class="repo-badge">
+      <div class="repo-badge-dot"></div>
+      <div class="repo-badge-info">
+        <div class="repo-badge-name">📋 PAPA LOG</div>
+        <div class="repo-badge-url">github.com/papahokim/papa_log</div>
+      </div>
+    </a>
   </div>
+</div>
+
+<!-- ═══ SECTION 1: 1-Year Roadmap ═══ -->
+<section class="section">
+  <div class="section-header" onclick="toggleSection(this)">
+    <span class="section-icon">🗺️</span>
+    <h2 class="section-title">1년 영어 로드맵</h2>
+    <span class="section-toggle">▼</span>
+  </div>
+  <div class="section-body" id="roadmap-body">
+    <div class="phase-grid">
+      <div class="phase-card week-1-4"><div class="phase-num">1~4주</div><div class="phase-goal">🎯 영어 입 열기</div><div class="phase-content">인사 · 기본 문장 50개 · 짧은 문장 말하기</div></div>
+      <div class="phase-card week-5-8"><div class="phase-num">5~8주</div><div class="phase-goal">🎯 자기소개</div><div class="phase-content">가족 · 직업 · 취미 · 1분 자기소개</div></div>
+      <div class="phase-card week-9-12"><div class="phase-num">9~12주</div><div class="phase-goal">🎯 식당·카페</div><div class="phase-content">주문 · 계산 · 혼자 주문하기</div></div>
+      <div class="phase-card week-13-16"><div class="phase-num">13~16주</div><div class="phase-goal">🎯 호텔 영어</div><div class="phase-content">체크인 · 와이파이 · 조식 · 호텔 이용</div></div>
+      <div class="phase-card week-17-20"><div class="phase-num">17~20주</div><div class="phase-goal">🎯 공항 영어</div><div class="phase-content">탑승 · 수하물 · 입국심사 · 혼자 출국</div></div>
+      <div class="phase-card week-21-24"><div class="phase-num">21~24주</div><div class="phase-goal">🎯 길 묻기</div><div class="phase-content">교통 · 지하철 · 택시 · 길 찾기</div></div>
+      <div class="phase-card week-25-28"><div class="phase-num">25~28주</div><div class="phase-goal">🎯 쇼핑</div><div class="phase-content">가격 · 카드결제 · 쇼핑 가능</div></div>
+      <div class="phase-card week-29-36"><div class="phase-num">29~36주</div><div class="phase-goal">🎯 여행 회화</div><div class="phase-content">병원 · 약국 · 응급상황 · 5분 대화</div></div>
+      <div class="phase-card week-37-44"><div class="phase-num">37~44주</div><div class="phase-goal">🎯 호야당 + 유튜브</div><div class="phase-content">고로케 소개 · 한국 소개 · 영어 영상 촬영</div></div>
+      <div class="phase-card week-45-52"><div class="phase-num">45~52주</div><div class="phase-goal">🎯 자유 회화</div><div class="phase-content">여행 · 일상 · 문화 · 해외여행 가능</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ SECTION 2: 100-Day Project ═══ -->
+<section class="section">
+  <div class="section-header" onclick="toggleSection(this)">
+    <span class="section-icon">🔥</span>
+    <h2 class="section-title">첫 100일 프로젝트</h2>
+    <span class="section-toggle">▼</span>
+  </div>
+  <div class="section-body">
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchTab(this, 'tab-1-20')">1~20일</button>
+      <button class="tab-btn" onclick="switchTab(this, 'tab-21-40')">21~40일</button>
+      <button class="tab-btn" onclick="switchTab(this, 'tab-41-60')">41~60일</button>
+      <button class="tab-btn" onclick="switchTab(this, 'tab-61-80')">61~80일</button>
+      <button class="tab-btn" onclick="switchTab(this, 'tab-81-100')">81~100일</button>
+    </div>
+
+    <div class="tab-content active" id="tab-1-20">
+      <div style="margin-bottom:0.75rem;color:var(--gold);font-size:0.85rem">🎯 목표: 영어 입 열기</div>
+      <div class="sentence-grid" id="sentences-1-20"></div>
+    </div>
+    <div class="tab-content" id="tab-21-40">
+      <div style="margin-bottom:0.75rem;color:var(--gold);font-size:0.85rem">🎯 목표: 자기소개</div>
+      <div class="sentence-grid" id="sentences-21-40"></div>
+    </div>
+    <div class="tab-content" id="tab-41-60">
+      <div style="margin-bottom:0.75rem;color:var(--gold);font-size:0.85rem">🎯 목표: 식당·카페</div>
+      <div class="sentence-grid" id="sentences-41-60"></div>
+    </div>
+    <div class="tab-content" id="tab-61-80">
+      <div style="margin-bottom:0.75rem;color:var(--gold);font-size:0.85rem">🎯 목표: 여행 영어</div>
+      <div class="sentence-grid" id="sentences-61-80"></div>
+    </div>
+    <div class="tab-content" id="tab-81-100">
+      <div style="margin-bottom:0.75rem;color:var(--gold);font-size:0.85rem">🎯 목표: 호야당 소개하기</div>
+      <div class="sentence-grid" id="sentences-81-100"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ SECTION 3: Daily Routine ═══ -->
+<section class="section">
+  <div class="section-header" onclick="toggleSection(this)">
+    <span class="section-icon">⏰</span>
+    <h2 class="section-title">하루 1시간 루틴</h2>
+    <span class="section-toggle">▼</span>
+  </div>
+  <div class="section-body">
+    <div class="routine-bars" id="routine-bars"></div>
+    <div class="link-grid" style="margin-top:1.5rem;" id="resource-links"></div>
+  </div>
+</section>
+
+<!-- ═══ SECTION 4: Grammar ═══ -->
+<section class="section">
+  <div class="section-header" onclick="toggleSection(this)">
+    <span class="section-icon">📖</span>
+    <h2 class="section-title">오늘의 문법 — 현재형 vs 현재진행형</h2>
+    <span class="section-toggle">▼</span>
+  </div>
+  <div class="section-body">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem;">
+      <div style="padding:1.25rem;background:var(--paper-2);border:1px solid var(--rule);border-radius:10px;">
+        <div style="font-family:var(--serif);font-size:1.2rem;font-weight:600;color:var(--gold);margin-bottom:0.75rem;">현재형 Present Simple</div>
+        <div style="font-size:0.82rem;color:var(--ink-dim);margin-bottom:1rem;">평소에 하는 일 · 습관 · 사실</div>
+        <div class="sentence-grid" id="grammar-present"></div>
+      </div>
+      <div style="padding:1.25rem;background:var(--paper-2);border:1px solid var(--rule);border-radius:10px;">
+        <div style="font-family:var(--serif);font-size:1.2rem;font-weight:600;color:var(--gold);margin-bottom:0.75rem;">현재진행형 Present Continuous</div>
+        <div style="font-size:0.82rem;color:var(--ink-dim);margin-bottom:1rem;">지금 이 순간 하고 있는 일</div>
+        <div class="sentence-grid" id="grammar-continuous"></div>
+      </div>
+    </div>
+    <div style="margin-top:1rem;padding:1rem 1.25rem;background:rgba(212,168,75,0.08);border:1px solid rgba(212,168,75,0.2);border-radius:8px;font-size:0.85rem;">
+      💡 <strong style="color:var(--gold)">핵심 차이</strong>: every day(습관) vs now(지금)
+    </div>
+  </div>
+</section>
+
+<!-- ═══ SECTION 5: Review System ═══ -->
+<section class="section">
+  <div class="section-header" onclick="toggleSection(this)">
+    <span class="section-icon">🔄</span>
+    <h2 class="section-title">복습 시스템 — 5분 복습법</h2>
+    <span class="section-toggle">▼</span>
+  </div>
+  <div class="section-body">
+    <div class="timeline" id="review-timeline"></div>
+  </div>
+</section>
+
+</div><!-- /container -->
+
+<footer class="site-footer">
+  <div class="container">PAPALOG &copy; 2026 · Boss Workstation · Built on Galaxy S21 · <span id="footer-time"></span></div>
 </footer>
 
 <script>
-// ── 로그 동적 로드 ──
-(async function loadLogs() {
-  const list = document.getElementById('log-list');
-  const empty = document.getElementById('empty-state');
+// ═══ DATA ═══
+const sentences = {
+  '1-20': [
+    ['Good morning.', '좋은 아침입니다.'],
+    ['Thank you.', '감사합니다.'],
+    ['Excuse me.', '실례합니다.'],
+    ["I'm from Korea.", '저는 한국에서 왔습니다.'],
+    ['My name is Hoya.', '제 이름은 호야입니다.'],
+    ['Nice to meet you.', '만나서 반갑습니다.'],
+    ['See you later.', '나중에 봐요.'],
+    ['Have a nice day.', '좋은 하루 보내세요.'],
+    ["You're welcome.", '천만에요.'],
+    ['Sorry.', '미안합니다.'],
+  ],
+  '21-40': [
+    ['I am 65 years old.', '저는 65세입니다.'],
+    ['I live in Korea.', '저는 한국에 삽니다.'],
+    ['I run a bakery.', '저는 빵집을 운영합니다.'],
+    ['I make handmade croquettes.', '저는 수제 고로케를 만듭니다.'],
+    ['I like traveling.', '저는 여행을 좋아합니다.'],
+    ['I have two sons.', '저는 아들이 둘 있습니다.'],
+    ['I love coffee.', '저는 커피를 좋아합니다.'],
+    ['I enjoy YouTube.', '저는 유튜브를 즐깁니다.'],
+    ['I like bread.', '저는 빵을 좋아합니다.'],
+    ['I am happy.', '저는 행복합니다.'],
+  ],
+  '41-60': [
+    ["I'd like coffee.", '커피 주세요.'],
+    ['Can I have this?', '이거 주실 수 있나요?'],
+    ["That's all.", '그게 다예요.'],
+    ['Could I have some water?', '물 좀 주실 수 있나요?'],
+    ['May I have the bill?', '계산서 주실 수 있나요?'],
+    ['It looks delicious.', '맛있어 보여요.'],
+    ['Thank you.', '감사합니다.'],
+  ],
+  '61-80': [
+    ['Where is the station?', '역이 어디인가요?'],
+    ['How much is this?', '이거 얼마인가요?'],
+    ['Can I pay by card?', '카드로 결제할 수 있나요?'],
+    ['Is it far?', '먼가요?'],
+    ['Could you help me?', '도와주실 수 있나요?'],
+    ['Where is the restroom?', '화장실이 어디인가요?'],
+    ['Thank you very much.', '대단히 감사합니다.'],
+  ],
+  '81-100': [
+    ['I run a bakery in Korea.', '저는 한국에서 빵집을 운영합니다.'],
+    ['Our bakery is called Hoya Dang.', '저희 빵집은 호야당이라고 합니다.'],
+    ['We make handmade croquettes every day.', '저희는 매일 수제 고로케를 만듭니다.'],
+    ['Everything is made fresh.', '모든 것이 신선하게 만들어집니다.'],
+    ['Our most popular menu is beef croquette.', '가장 인기 메뉴는 소고기 고로케입니다.'],
+    ['I love making bread.', '저는 빵 만드는 것을 사랑합니다.'],
+    ['Thank you for visiting.', '방문해 주셔서 감사합니다.'],
+  ],
+};
 
-  const entries = [
-    // 하드코딩 fallback + 동적 fetch
-  ];
+const grammarPresent = [
+  ['I work on weekdays.', '저는 평일에 일합니다.'],
+  ['I run Hoya Dang on weekends.', '저는 주말에 호야당을 운영합니다.'],
+  ['I like croquettes.', '저는 고로케를 좋아합니다.'],
+  ['I study English every day.', '저는 매일 영어를 공부합니다.'],
+];
 
-  // papa_log 자체 logs/ 디렉토리에서 fetch 시도
-  try {
-    const res = await fetch('logs/2026/07/ParksyLog_20260729_172557.md');
-    if (res.ok) {
-      const text = await res.text();
-      const title = text.split('\n')[0]?.replace(/^#+\s*/, '') || '업무일지';
-      entries.push({
-        date: '2026-07-29 17:25',
-        title: title,
-        repo: 'papa_log',
-        excerpt: text.split('\n').slice(2, 5).join(' ').substring(0, 200)
-      });
-    }
-  } catch(e) {}
+const grammarContinuous = [
+  ['I am studying English.', '저는 지금 영어를 공부하고 있습니다.'],
+  ['I am drinking coffee.', '저는 지금 커피를 마시고 있습니다.'],
+  ['I am talking with ChatGPT.', '저는 지금 ChatGPT와 대화하고 있습니다.'],
+  ['I am studying English now.', '저는 지금 영어를 공부하고 있습니다.'],
+];
 
-  // papa_hoyadang devlog fetch
-  try {
-    const res = await fetch('https://papahokim.github.io/papa_hoyadang/devlog/2026-01-24.md');
-    if (res.ok) {
-      const text = await res.text();
-      const title = text.split('\n')[0]?.replace(/^#+\s*/, '') || '호야당 작업';
-      entries.push({
-        date: '2026-01-24',
-        title: '🍞 ' + title,
-        repo: 'papa_hoyadang',
-        excerpt: text.split('\n').slice(2, 5).join(' ').substring(0, 200)
-      });
-    }
-  } catch(e) {}
+const dailyRoutine = [
+  { time: '20분', label: '듣기', rec: 'BBC Learning English, Vanessa', pct: 33 },
+  { time: '20분', label: '큰 소리로 읽기', rec: '하루 10문장', pct: 33 },
+  { time: '20분', label: 'ChatGPT 영어회화', rec: '실제 상황 연습', pct: 33 },
+];
 
-  // 정적 엔트리 — 오늘 작업
-  entries.push(
-    {
-      date: '2026-07-29',
-      title: '🦅 PAPAFLY — GitHub Pages 배포 + Playwright 체크',
-      repo: 'papa_fly',
-      excerpt: 'papahokim/papa_fly 라이브 페이지 활성화. PWA manifest shortcut 이슈 해결 (CNAME 제거, start_url 상대경로). Playwright Live Check 워크플로우 설치. @papafly_bot 1:1 회의실 텔레그램 봇 설정 완료.'
-    },
-    {
-      date: '2026-07-29',
-      title: '🍞 好爺堂 — GitHub Pages 배포 + 배달앱 연동',
-      repo: 'papa_hoyadang',
-      excerpt: 'papahokim/papa_hoyadang 라이브 페이지 활성화. PWA manifest shortcut 이슈 해결. 쿠팡이츠·배민·요기요 배달앱 링크 헬스체크 GitHub Actions. @hoyadang_bot 1:1 회의실 텔레그램 봇 설정 완료.'
-    },
-    {
-      date: '2026-07-29',
-      title: '📋 PAPA LOG — 로그 블로그 개설',
-      repo: 'papa_log',
-      excerpt: 'papahokim/papa_log GitHub Pages 활성화. S21 Galaxy Webzine 스킨 적용. 크로스레포 로그 아카이브 시스템 구축. papa_fly + papa_hoyadang 로그 싱크 레이어 설계.'
-    },
-    {
-      date: '2026-07-29',
-      title: '🤖 Telegram 봇 2종 — @papafly_bot + @hoyadang_bot',
-      repo: 'papa_log',
-      excerpt: '양쪽 레포에 1:1 회의실 텔레그램 봇 설치. /start /status /log /deploy /page /health /help 명령어. DM 자동 회의록 저장 (telegram/meetings/). config.json 토큰 gitignore 보호.'
-    },
-    {
-      date: '2026-07-28',
-      title: '🖼️ ComfyUI CAD → 포토리얼리스틱 인테리어 렌더링',
-      repo: 'papa_fly',
-      excerpt: 'CAD 도면을 ControlNet 뼈대로 고정해 디퓨전 모델이 치수/구조를 유지하며 재질/조명만 생성하는 3단계 파이프라인 설계. docs/devlog/007 참조.'
-    }
-  );
+const resources = [
+  { emoji: '📘', name: 'Grammar in Use Basic', sub: '문법' },
+  { emoji: '📙', name: '영어회화 100일의 기적', sub: '회화' },
+  { emoji: '🎬', name: 'Speak English with Vanessa', sub: '유튜브' },
+  { emoji: '🎧', name: 'BBC Learning English', sub: '듣기' },
+  { emoji: '🤖', name: 'ChatGPT', sub: '실전 회화' },
+  { emoji: '🗣️', name: 'Elsa Speak', sub: '발음 (선택)' },
+];
 
-  // 날짜순 정렬
-  entries.sort((a, b) => b.date.localeCompare(a.date));
+const reviewSteps = [
+  { phase: '내일부터', title: '새 강의 전 5분 복습', desc: '이전 강의 하나만 펼쳐서 핵심 문장 3번 읽기 → 책 덮고 한 번 말하기 → 기억 안 나면 다시 보고 끝내기' },
+  { phase: '그다음', title: '오늘의 새 강의 1개', desc: '평소대로 강의 듣고 따라 말하기' },
+  { phase: '마지막', title: '공부 끝난 뒤 3분 복습', desc: '오늘 배운 문장 중 가장 쓸 만한 문장 1개만 노트에 적고, 브라더 문장으로 바꾸기 (예: I need some help. → I need some coffee.)' },
+  { phase: '순서', title: '6강 → 1강 복습 · 7강 → 2강 복습 ···', desc: '새 진도 멈추지 않으면서 예전 강의 자연스럽게 재접촉. 5강마다 통째 복습일은 아직 불필요. 우선 복습 5분 + 새 강의 1강 유지.' },
+];
 
-  if (entries.length === 0) {
-    empty.style.display = 'block';
-    return;
+// ═══ RENDER ═══
+function makeSentenceCard(en, ko) {
+  return `<div class="sentence-card" onclick="this.classList.toggle('revealed')">
+    <span class="tap-hint">탭</span>
+    ${en}
+    <div class="translation">${ko}</div>
+  </div>`;
+}
+
+function renderSentences() {
+  for (const [key, arr] of Object.entries(sentences)) {
+    const el = document.getElementById('sentences-' + key);
+    if (el) el.innerHTML = arr.map(([en, ko]) => makeSentenceCard(en, ko)).join('');
   }
+  document.getElementById('grammar-present').innerHTML = grammarPresent.map(([en, ko]) => makeSentenceCard(en, ko)).join('');
+  document.getElementById('grammar-continuous').innerHTML = grammarContinuous.map(([en, ko]) => makeSentenceCard(en, ko)).join('');
+}
 
-  list.innerHTML = entries.map(e => `
-    <li class="log-item">
-      <div class="log-date">${e.date}</div>
-      <div class="log-title">${e.title}</div>
-      <div class="log-meta">
-        <span>📦 ${e.repo}</span>
-      </div>
-      <div class="log-excerpt">${e.excerpt}</div>
-    </li>
+function renderRoutine() {
+  document.getElementById('routine-bars').innerHTML = dailyRoutine.map(r => `
+    <div class="routine-bar">
+      <div class="routine-time">${r.time}</div>
+      <div class="routine-fill"><div class="routine-fill-bar" style="width:${r.pct}%"></div></div>
+      <div class="routine-label">${r.label} — ${r.rec}</div>
+    </div>
   `).join('');
 
-  // Live 상태 업데이트
-  checkLiveStatus();
-})();
+  document.getElementById('resource-links').innerHTML = resources.map(r => `
+    <div class="link-card">
+      <span class="link-card-emoji">${r.emoji}</span>
+      <div><div class="link-card-text">${r.name}</div><div class="link-card-sub">${r.sub}</div></div>
+    </div>
+  `).join('');
+}
 
-async function checkLiveStatus() {
-  const urls = [
-    { name: 'papa_fly', url: 'https://papahokim.github.io/papa_fly/' },
-    { name: 'papa_hoyadang', url: 'https://papahokim.github.io/papa_hoyadang/' },
-  ];
-  for (const { name, url } of urls) {
-    try {
-      const res = await fetch(url, { mode: 'no-cors' });
-      // no-cors는 opaque response만 줌 → reachable = OK
-      const el = document.querySelector(`.status-dot:has( + :not(.status-dot))`);
-    } catch(e) {}
+function renderReview() {
+  document.getElementById('review-timeline').innerHTML = reviewSteps.map((s, i) => `
+    <div class="timeline-item ${i === 0 ? 'active' : ''}">
+      <div class="timeline-phase">${s.phase}</div>
+      <div class="timeline-title">${s.title}</div>
+      <div class="timeline-desc">${s.desc}</div>
+    </div>
+  `).join('');
+}
+
+// ═══ INTERACTIONS ═══
+function toggleSection(header) {
+  const body = header.nextElementSibling;
+  const toggle = header.querySelector('.section-toggle');
+  const isOpen = !body.classList.contains('collapsed');
+  if (isOpen) {
+    body.style.maxHeight = body.scrollHeight + 'px';
+    requestAnimationFrame(() => { body.style.maxHeight = '0px'; body.classList.add('collapsed'); });
+    toggle.classList.remove('open');
+  } else {
+    body.classList.remove('collapsed');
+    body.style.maxHeight = body.scrollHeight + 'px';
+    toggle.classList.add('open');
+    setTimeout(() => { body.style.maxHeight = 'none'; }, 500);
   }
 }
-</script>
 
+function switchTab(btn, tabId) {
+  btn.parentElement.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  btn.parentElement.parentElement.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+  document.getElementById(tabId).classList.add('active');
+}
+
+// ═══ LIVE CLOCK ═══
+function updateClock() {
+  const now = new Date();
+  const seoul = new Date(now.toLocaleString('en-US', { timeZone: 'Asia/Seoul' }));
+  document.getElementById('live-clock').textContent =
+    seoul.toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit', second: '2-digit' }) + ' KST';
+  document.getElementById('footer-time').textContent =
+    seoul.toISOString().replace('T', ' ').substring(0, 19) + ' KST';
+}
+setInterval(updateClock, 1000);
+updateClock();
+
+// ═══ INIT ═══
+renderSentences();
+renderRoutine();
+renderReview();
+
+// fade-in on scroll
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('animate-in'); observer.unobserve(e.target); }});
+}, { threshold: 0.1 });
+document.querySelectorAll('.phase-card, .stat-card, .repo-badge').forEach(el => observer.observe(el));
+</script>
 </body>
 </html>
